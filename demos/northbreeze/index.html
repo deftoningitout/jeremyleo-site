@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northbreeze Aircon: concept site by Jeremy Leo</title>
+<meta name="description" content="Concept site for an invented aircon servicing business in East Singapore, built by Jeremy Leo.">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Northbreeze: a two-man aircon servicing business in East Singapore. The page is built around
+   what customers care about: what the unit looks like inside, what the symptom means, what it
+   costs, and whether Kelvin comes to their estate. Light only (DESIGN.md > Demo sites).
+   Colours: a technician's van and safety gear: charcoal, trunking grey, hi-vis yellow (fills only, never text). Contrast: see CONTRAST below. */
+:root {
+  --paper: #f6f7f8;
+  --surface: #ffffff;
+  --ink: #1c2126;
+  --ink-soft: #4b545c;
+  --line: #dde1e5;
+  --band: #eceff2;
+  --accent: #f5c400;
+  --accent-soft: #fff3c4;
+  --accent-ink: #7a5c00;
+  --on-accent: #1c2126;
+  --toast-bg: #1c2126;
+  --toast-ink: #ffffff;
+  --page: 70rem;
+  --gutter: 1.25rem;
+  --measure: 34rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font: 17px/1.6 var(--sans); color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; }
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.2rem); letter-spacing: -.015em; }
+p { margin: 0; }
+a { color: var(--ink); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* ===== Layout: one rail ===== */
+.wrap { max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+section { border-top: 1px solid var(--line); padding-block: 4rem; }
+.sub { color: var(--ink-soft); margin-top: .5rem; max-width: var(--measure); }
+.section-head { margin-bottom: 2rem; }
+.sample { font-size: 13px; color: var(--ink-soft); }
+
+/* ===== Ribbon and header ===== */
+.ribbon { background: var(--toast-bg); color: var(--toast-ink); font-size: 14px; line-height: 1.4; text-align: center; padding: .45rem 1rem; }
+.ribbon a { color: inherit; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: .55rem; font-weight: 750; font-size: 19px; color: var(--ink); text-decoration: none; margin-right: auto; }
+.brand .mark { fill: var(--accent); }
+.brand .mark-lines { stroke: var(--on-accent); }
+.nav { display: flex; gap: 1.25rem; font-size: 15px; }
+.nav a { color: var(--ink-soft); text-decoration: none; padding-block: .5rem; }
+
+/* ===== Buttons ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 1.3rem; border-radius: 999px; border: 1.5px solid transparent; font: 650 16px/1 var(--sans); text-decoration: none; cursor: pointer; touch-action: manipulation; transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, filter 140ms ease; }
+.btn:active { transform: scale(0.97); }
+.btn svg { flex: none; }
+.btn-main { background: var(--accent); color: var(--on-accent); }
+.btn-soft { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn-sm { min-height: 40px; font-size: 15px; padding: 0 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* ===== Hero: the inside of a unit, before and after ===== */
+.hero { border-top: 0; padding-block: 3rem 4rem; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); letter-spacing: -.025em; line-height: 1.08; max-width: 20ch; text-wrap: balance; }
+.lede { font-size: 19px; color: var(--ink-soft); margin: 1rem 0 1.5rem; max-width: var(--measure); }
+/* ===== Before/after slider. Idea from motion-primitives "image-comparison"
+   (MIT, ibelick, github.com/ibelick/motion-primitives), rewritten in plain JS.
+   The after layer is clipped, the divider moves with transform. ===== */
+.compare { position: relative; aspect-ratio: 900 / 635; border-radius: 24px; overflow: hidden; background: var(--band); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.js .compare { cursor: ew-resize; }
+.compare .before, .compare .before > *, .compare .after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.compare img { object-fit: cover; color: transparent; } /* a blocked photo hides its alt text */
+.compare .before img { filter: sepia(.5) saturate(.75) brightness(.84) contrast(1.06); } /* the photo, aged: yellowed plastic */
+.cap { font-size: 13px; color: var(--ink-soft); margin-top: .6rem; }
+.shot { margin: 0; }
+.compare .after { clip-path: inset(0 0 0 var(--pos, 50%)); }
+.compare .divider { position: absolute; inset: 0; transform: translateX(var(--pos, 50%)); pointer-events: none; }
+.compare .divider::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--surface); }
+.knob { position: absolute; top: 50%; left: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: var(--surface); color: var(--ink); display: grid; place-items: center; box-shadow: 0 2px 10px rgb(0 0 0 / .2); pointer-events: auto; }
+.tag { position: absolute; top: 1rem; background: var(--toast-bg); color: var(--toast-ink); border-radius: 999px; padding: .3rem .75rem; font-size: 13px; font-weight: 700; }
+.tag-b { left: 1rem; }
+.tag-a { right: 1rem; }
+
+
+
+.fine { color: var(--ink-soft); font-size: 15px; margin-top: 1.25rem; max-width: 44rem; }
+
+/* ===== Prices: a technician's chart, symptom to price ===== */
+.promo { display: inline-block; background: var(--accent-soft); border-radius: 8px; padding: .35rem .7rem; font-size: 15px; font-weight: 600; margin-top: .9rem; }
+/* ===== Sliding switch. Idea from motion-primitives "animated-background"
+   (MIT, ibelick, github.com/ibelick/motion-primitives), rewritten as radio buttons and CSS.
+   Equal-width segments, so the highlight only ever moves with transform. ===== */
+.switch { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px; margin: 0 0 1.5rem; min-width: 0; }
+.switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.switch label { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 1.1rem; border-radius: 999px; font-weight: 650; font-size: 15px; white-space: nowrap; cursor: pointer; touch-action: manipulation; transition: color 140ms ease, transform 140ms var(--ease-out); }
+.switch label:active { transform: scale(0.97); }
+.switch input { position: absolute; opacity: 0; pointer-events: none; }
+.switch label:has(:checked) { color: var(--on-accent); }
+.switch label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.switch .hl { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n, 3)); border-radius: 999px; background: var(--accent); transition: transform 250ms var(--ease-out); }
+.switch:has(label:nth-of-type(2) :checked) .hl { transform: translateX(100%); }
+.switch:has(label:nth-of-type(3) :checked) .hl { transform: translateX(200%); }
+
+
+.chart { width: 100%; border-collapse: collapse; }
+.chart th, .chart td { text-align: left; padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.chart thead th { font-size: 14px; font-weight: 600; color: var(--ink-soft); border-bottom: 2px solid var(--ink); padding-block: .6rem; }
+.chart tbody th { font-weight: 700; }
+.chart .cause, .chart .fix { color: var(--ink-soft); }
+.chart .price { text-align: right; padding-right: 0; font-weight: 750; font-size: 1.25rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chart thead .price { font-size: 14px; font-weight: 600; }
+.chart .price small { font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+.c { display: none; }
+body:has(#unit-c:checked) .w { display: none; }
+body:has(#unit-c:checked) .c { display: inline; }
+
+
+/* ===== Hero: tinted band, the diagnosis panel lifted over its edge ===== */
+.hero { padding: 0 0 3rem; }
+.band { background: var(--band); padding-block: 3.5rem 0; }
+.hero .grid { display: grid; grid-template-columns: 1fr minmax(0, 28rem); gap: 3rem; align-items: start; }
+.hero .copy { padding-bottom: 4rem; }
+.diag { position: relative; margin-bottom: -7rem; background: var(--surface); border-radius: 22px; padding: 1.5rem; box-shadow: 0 1px 2px rgb(19 59 58 / .08), 0 28px 56px -18px rgb(19 59 58 / .32); }
+.diag h2 { font-size: 1.35rem; }
+.chips { border: 0; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips legend { font-size: 14px; color: var(--ink-soft); margin-bottom: .5rem; padding: 0; }
+.chips label { display: inline-flex; align-items: center; min-height: 40px; padding: 0 .9rem; border-radius: 999px; border: 1.5px solid var(--line); font-size: 15px; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: transform 140ms var(--ease-out), border-color 140ms ease, background-color 140ms ease, color 140ms ease; }
+.chips label:active { transform: scale(0.97); }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips label:has(:checked) { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.chips label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.chat { display: flex; gap: .6rem; align-items: flex-start; margin-top: 1.25rem; padding: 1rem; background: #efe9e1; border-radius: 14px; min-height: 8.5rem; }
+.av { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 12px; font-weight: 750; }
+.bubbles { background: #e7f6dc; padding: .55rem .75rem .4rem; border-radius: 4px 14px 14px 14px; box-shadow: 0 1px 1px rgb(0 0 0 / .08); font-size: 15px; line-height: 1.45; }
+.bubbles b { display: block; font-size: 12px; color: var(--accent-ink); }
+.reply { display: none; }
+.diag:has([value="0"]:checked) .reply[data-i="0"],
+.diag:has([value="1"]:checked) .reply[data-i="1"],
+.diag:has([value="2"]:checked) .reply[data-i="2"],
+.diag:has([value="3"]:checked) .reply[data-i="3"],
+.diag:has([value="4"]:checked) .reply[data-i="4"] { display: block; }
+.reply time { display: block; text-align: right; font-size: 11px; color: var(--ink-soft); margin-top: .2rem; }
+.wide { width: 100%; margin-top: 1rem; }
+.strip { list-style: none; margin: 10rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.strip li { border-top: 3px solid var(--accent); padding-top: .75rem; }
+.strip b { display: block; font-size: 18px; }
+.strip span { color: var(--ink-soft); font-size: 15px; }
+
+/* ===== Before and after: heading beside the slider, no extra frames ===== */
+.clean-grid { display: grid; grid-template-columns: minmax(0, 20rem) 1fr; gap: 3rem; align-items: center; }
+.clean .compare { border-radius: 18px; }
+
+/* ===== Prices on a raised sheet over a grey band ===== */
+.prices { border-top: 0; background: linear-gradient(var(--paper) 0 5rem, var(--band) 5rem); padding-top: 0; }
+.sheet { background: var(--surface); border-radius: 22px; padding: 2rem; box-shadow: 0 1px 2px rgb(19 59 58 / .06), 0 20px 40px -16px rgb(19 59 58 / .22); }
+.sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.5rem; }
+.sheet-head .switch { margin: 0; }
+/* ===== Kelvin ===== */
+.kelvin .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.photo { margin: 0; }
+.photo .frame { aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; position: relative; background: var(--band); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; color: transparent; }
+.photo figcaption { font-size: 12px; color: var(--ink-soft); margin-top: .5rem; }
+.photo figcaption a { color: inherit; }
+.photo .label, .compare .label { position: absolute; left: 1rem; bottom: 1rem; background: var(--paper); color: var(--ink); border-radius: 999px; padding: .4rem .85rem; font-size: 13px; font-weight: 750; letter-spacing: .04em; }
+.bio p { color: var(--ink-soft); margin-top: 1rem; max-width: var(--measure); }
+.said { list-style: none; margin: 2rem 0 0; padding: 0; }
+.said li { padding: .9rem 0; border-top: 1px solid var(--line); }
+.said blockquote { margin: 0; }
+.said span { display: block; font-size: 14px; color: var(--ink-soft); margin-top: .2rem; }
+
+/* ===== FAQ ===== */
+.faq { max-width: 44rem; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font-weight: 650; cursor: pointer; list-style: none; touch-action: manipulation; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent-ink); font-weight: 400; font-size: 1.4rem; line-height: 1; transition: transform 200ms var(--ease-out); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+/* Open and close smoothly to the real height (DESIGN.md > Motion). */
+:root { interpolate-size: allow-keywords; }
+.faq details::details-content { height: 0; overflow: clip; }
+.faq details::details-content { transition: height 200ms var(--ease-out), content-visibility 200ms allow-discrete; } /* open-close */
+.faq details[open]::details-content { height: auto; }
+.faq details p { color: var(--ink-soft); padding-bottom: 1.1rem; max-width: var(--measure); }
+
+
+/* ===== Contact and footer ===== */
+.contact { background: var(--band); }
+.contact .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: start; }
+.contact .lede { margin-bottom: 1.4rem; }
+.hours { list-style: none; margin: 0; padding: 0; }
+.hours li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.hours span { color: var(--ink-soft); }
+footer { padding-block: 2rem 2.5rem; font-size: 14px; color: var(--ink-soft); }
+footer p + p { margin-top: .3rem; }
+footer a { color: inherit; }
+
+/* ===== Toasts: stacked, swipe down to dismiss. Ported from sonner (MIT, Emil Kowalski,
+   github.com/emilkowalski/sonner): 3 visible, 14px peek, 5% smaller each, 4s life,
+   45px or 0.11px/ms flick dismisses. ===== */
+.toasts { position: fixed; left: 50%; bottom: 1.5rem; z-index: 30; width: min(24rem, calc(100% - 2rem)); transform: translateX(-50%); margin: 0; padding: 0; list-style: none; }
+.toast { position: absolute; left: 0; right: 0; bottom: 0; background: var(--toast-bg); color: var(--toast-ink); padding: .75rem 1rem; border-radius: 12px; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px rgb(0 0 0 / .2); z-index: calc(10 - var(--i, 0)); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; transform-origin: 50% 0; transform: translateY(calc(var(--i, 0) * -14px + var(--drag, 0px))) scale(calc(1 - var(--i, 0) * .05)); transition: transform 400ms ease, opacity 400ms ease; }
+.toast > span { display: block; transition: opacity 200ms ease; }
+.toast:not([data-front]) > span { opacity: 0; }
+.toast[data-hidden] { opacity: 0; pointer-events: none; }
+.toast[data-state="enter"] { transform: translateY(100%); opacity: 0; }
+.toast[data-state="leave"] { transform: translateY(calc(var(--drag, 0px) + 100%)); opacity: 0; pointer-events: none; }
+.toast.dragging { transition: none; cursor: grabbing; }
+
+
+/* ===== Hover (pointer devices only) ===== */
+@media (hover: hover) and (pointer: fine) {
+  .nav a { transition: color 140ms ease; }
+  .nav a:hover { color: var(--ink); }
+  .btn-main:hover { filter: brightness(1.05); }
+  .btn-soft:hover { border-color: var(--ink); }
+  .switch label:not(:has(:checked)):hover { color: var(--accent-ink); }
+  .faq summary:hover { color: var(--accent-ink); }
+}
+
+/* ===== Phones ===== */
+.dock { display: none; }
+@media (pointer: coarse) { .nav a { min-height: 44px; display: inline-flex; align-items: center; } .switch label { min-height: 44px; } }
+@media (max-width: 860px) {
+  .kelvin .wrap, .contact .wrap { grid-template-columns: 1fr; }
+  .hero .grid, .clean-grid { grid-template-columns: 1fr; }
+  .hero .copy { padding-bottom: 0; }
+  .diag { margin-bottom: -4rem; }
+  .strip { grid-template-columns: 1fr 1fr; margin-top: 6rem; }
+}
+@media (max-width: 760px) {
+  .top .wrap { flex-wrap: wrap; gap: 0; }
+  .nav { order: 3; width: 100%; overflow-x: auto; gap: 1.1rem; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; }
+  .hide-sm { display: none !important; }
+  .actions .btn { width: 100%; }
+  section { padding-block: 3rem; }
+  .hero { padding-top: 2rem; }
+  .switch { display: grid; }
+  .chart thead { display: none; }
+  .chart tr { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  .chart th, .chart td { border: 0; padding: 0; }
+  .chart tbody th { grid-column: 1; grid-row: 1; }
+  .chart .price { grid-column: 2; grid-row: 1; }
+  .chart .cause, .chart .fix { grid-column: 1 / -1; font-size: 15px; }
+  .sheet { padding: 1.25rem; }
+  .band { padding-top: 2rem; }
+  .compare .label, .tag { font-size: 11px; padding: .2rem .55rem; }
+  .compare .label { left: .6rem; bottom: .6rem; }
+  .tag { top: .6rem; }
+  .tag-b { left: .6rem; }
+  .tag-a { right: .6rem; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .dock { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .toasts { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .switch label:active { transform: none; }
+  .switch .hl { transition: none; }
+  .faq summary::after, .faq details::details-content { transition: none; }
+  .toast { transition: opacity 200ms ease; }
+  .toast[data-state="enter"], .toast[data-state="leave"] { transform: translateY(calc(var(--i, 0) * -14px)) scale(calc(1 - var(--i, 0) * .05)); }
+}
+/* CONTRAST (measured 8 Dec 2026): ink on paper 15.1, ink-soft on paper 7.2, ink on yellow 9.9,
+   accent-ink on paper 5.8, ink-soft on band 6.7, ink on accent-soft 14.6, accent-ink on chat green 5.5. Yellow is a fill only. */
+</style>
+</head>
+<body>
+<p class="ribbon">Concept site by Jeremy Leo. Northbreeze Aircon is an invented business. <a href="https://jeremyleo.netlify.app/work-with-me/">Want one like this?</a></p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect class="mark" width="32" height="32" rx="10"/><path class="mark-lines" d="M7 12h13a3 3 0 1 0-3-3M7 17h17a3 3 0 1 1-3 3M7 22h9" fill="none" stroke-width="2.2" stroke-linecap="round"/></svg>Northbreeze</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#areas">Areas</a>
+      <a href="#prices">Prices</a>
+      <a href="#kelvin">Kelvin</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-main btn-sm hide-sm" href="#" data-demo="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp a photo</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="band">
+      <div class="wrap grid">
+        <div class="copy">
+          <h1>Aircon servicing in Tampines, Bedok and Pasir Ris.</h1>
+          <p class="lede">Tell Kelvin what your aircon is doing. He replies with what it needs and a fixed price, usually within the hour.</p>
+          <a class="btn btn-soft" href="#prices">See every price</a>
+        </div>
+        <div class="diag" aria-labelledby="diag-title">
+          <h2 id="diag-title">What is your aircon doing?</h2>
+          <fieldset class="chips"><legend>Pick what you notice</legend><label><input type="radio" name="sym" value="0">Not cold enough</label><label><input type="radio" name="sym" value="1">Still warm after servicing</label><label><input type="radio" name="sym" value="2">Dripping water</label><label><input type="radio" name="sym" value="3" checked>Musty smell</label><label><input type="radio" name="sym" value="4">Rattling or buzzing</label></fieldset>
+          <div class="chat"><span class="av" aria-hidden="true">KL</span><div class="bubbles" aria-live="polite"><b>Kelvin</b><p class="reply" data-i="0">Most likely dirty filters and coil. General servicing fixes it: S$35 a unit, S$60 for ceiling units.<time>Sample reply</time></p><p class="reply" data-i="1">Sounds like low gas. I check the pressure first and tell you if there's a leak. Top-up from S$60, or S$80 for ceiling units.<time>Sample reply</time></p><p class="reply" data-i="2">Your drain pipe is blocked. General servicing clears it: S$35 a unit, S$60 for ceiling units.<time>Sample reply</time></p><p class="reply" data-i="3">That's mould in the fan. A chemical wash gets it out: S$90 a unit, S$150 for ceiling units.<time>Sample reply</time></p><p class="reply" data-i="4">Could be a loose part or a worn fan. I check and quote before fixing anything. The S$40 visit fee is waived if we do the work.<time>Sample reply</time></p></div></div>
+          <a class="btn btn-main wide" href="#" data-demo="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Send Kelvin a photo</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="strip" id="areas" aria-label="Where we go, and when"><li><b>Mon, Wed, Fri</b><span>Tampines, Pasir Ris, Simei</span></li><li><b>Tue, Thu</b><span>Bedok, Tanah Merah, Kembangan</span></li><li><b>Thu</b><span>Changi, Loyang</span></li><li><b>Sat</b><span>Marine Parade, Eunos, Paya Lebar</span></li></ul>
+      <p class="fine">Somewhere else in the east? Ask us. We often fit it in.</p>
+    </div>
+  </section>
+
+  <section class="clean" aria-labelledby="clean-title">
+    <div class="wrap clean-grid">
+      <div>
+        <h2 id="clean-title">What a chemical wash takes out</h2>
+        <p class="sub">Mould grows along the vent, right where the cold air comes out. Drag the line to compare.</p>
+      </div>
+      <figure class="shot">
+      <div class="compare">
+        <div class="before"><img src="https://images.unsplash.com/photo-1759772238012-9d5ad59ae637?auto=format&amp;fit=crop&amp;w=1400&amp;q=70" alt="Before: a wall-mounted aircon with yellowed plastic, mould spots along the vent and a leak stain on the wall below" width="1400" height="988"><svg class="grime" viewBox="0 0 900 635" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="dust" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .36  0 0 0 0 .29  0 0 0 0 .18  0 0 0 1.5 -.6"/></filter><filter id="soft"><feGaussianBlur stdDeviation=".6"/></filter><filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter><radialGradient id="stain" cx=".5" cy=".2" r=".7"><stop offset="0" stop-color="#7a6040" stop-opacity=".4"/><stop offset=".6" stop-color="#7a6040" stop-opacity=".18"/><stop offset="1" stop-color="#7a6040" stop-opacity="0"/></radialGradient></defs><rect x="33" y="78" width="824" height="246" rx="18" filter="url(#dust)" opacity=".8"/><rect x="90" y="100" width="740" height="46" rx="10" fill="#5a4628" opacity=".22" filter="url(#blur8)"/><rect x="50" y="262" width="800" height="42" fill="#3b3326" opacity=".22"/><g class="mould" fill="#211f18" filter="url(#soft)"></g><path d="M300 326c-8 30-14 70-6 105 6 28 34 30 40 0 7-36-2-75-10-105z" fill="url(#stain)"/></svg></div>
+        <img class="after" src="https://images.unsplash.com/photo-1759772238012-9d5ad59ae637?auto=format&amp;fit=crop&amp;w=1400&amp;q=70" alt="After: the same aircon, clean" width="1400" height="988">
+        <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
+        <div class="divider"><span class="knob"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span></div>
+        <span class="label">YOUR PICTURE HERE INSTEAD</span>
+      </div>
+      <p class="cap">One photo: the dirt on the left is added. <a href="https://unsplash.com/photos/a-white-air-conditioner-mounted-on-a-wall-SJnak9YYFWU">Photo: Unsplash</a></p>
+      </figure>
+    </div>
+  </section>
+
+  <section class="prices" id="prices" aria-labelledby="prices-title">
+    <div class="wrap">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h2 id="prices-title">What it usually is, and what it costs</h2>
+            <p class="sub">Per unit, in HDB flats and condos. Prices include GST.</p>
+            <p class="promo" data-ends="2026-12-31T23:59:59+08:00">December only: S$10 off every chemical wash. Ends 31 Dec 2026.</p>
+          </div>
+          <fieldset class="switch" style="--n: 2"><legend>Type of aircon</legend><label><input type="radio" name="unit" id="unit-w" checked>Wall-mounted</label><label><input type="radio" name="unit" id="unit-c">Ceiling</label><span class="hl" aria-hidden="true"></span></fieldset>
+        </div>
+        <table class="chart">
+        <thead><tr><th scope="col">Your aircon is</th><th scope="col">Usually</th><th scope="col">What we do</th><th scope="col" class="price">Price</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Not cold enough</th><td class="cause">Dirty filters and coil</td><td class="fix">General servicing</td><td class="price"><span class="w">S$35</span><span class="c">S$60</span></td></tr>
+            <tr><th scope="row">Still warm after servicing</th><td class="cause">Low gas, sometimes a leak</td><td class="fix">Gas top-up, pressure checked first</td><td class="price"><small>from</small> <span class="w">S$60</span><span class="c">S$80</span></td></tr>
+            <tr><th scope="row">Dripping water</th><td class="cause">Blocked drain pipe</td><td class="fix">General servicing clears it</td><td class="price"><span class="w">S$35</span><span class="c">S$60</span></td></tr>
+            <tr><th scope="row">Musty smell</th><td class="cause">Mould inside the fan</td><td class="fix">Chemical wash</td><td class="price"><span class="w">S$90</span><span class="c">S$150</span></td></tr>
+            <tr><th scope="row">Rattling or buzzing</th><td class="cause">A loose part or a worn fan</td><td class="fix">We check, then quote before fixing</td><td class="price"><small>visit</small> <span class="w">S$40</span><span class="c">S$40</span></td></tr>
+        </tbody>
+      </table>
+        <p class="fine">Booking just one? <span class="w">S$45</span><span class="c">S$75</span>. Yearly contract, four servicings: <span class="w">S$120</span><span class="c">S$220</span> a unit, and we message you when one is due. The S$40 visit fee is waived if we do any work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="kelvin" id="kelvin" aria-labelledby="kelvin-title">
+    <div class="wrap">
+      <figure class="photo">
+        <div class="frame"><img src="https://images.unsplash.com/photo-1761330440311-16e160cad236?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" alt="A bright living room with a wall-mounted aircon" width="1200" height="900" loading="lazy"><span class="label">YOUR PICTURE HERE INSTEAD</span></div>
+        <figcaption><a href="https://unsplash.com/photos/modern-living-room-with-air-conditioner-and-decor-BsHycOlU6Bg">Photo: Unsplash</a></figcaption>
+      </figure>
+      <div class="bio">
+        <h2 id="kelvin-title">I'm Kelvin.</h2>
+        <p>I have serviced aircons in the east for twelve years, the last five with my own van and my partner, Ah Meng. One of us comes to every job, never a stranger.</p>
+        <p>The price we send on WhatsApp is the price you pay. We put sheets down before we start and take the dirty water away. If the same problem comes back within 90 days, we come back for free.</p>
+        <ul class="said" aria-label="What customers said">
+          <li><blockquote>"Sent a photo at 10pm, had a price before 8am. The leak was gone the same afternoon."</blockquote><span>Mrs Tan, Tampines, general servicing</span></li>
+          <li><blockquote>"Exactly the price he quoted. No upselling."</blockquote><span>Daniel, Bedok, chemical wash</span></li>
+          <li><blockquote>"The bedroom smell is finally gone."</blockquote><span>Priya, Pasir Ris, chemical wash</span></li>
+        </ul>
+        <p class="sample">Sample quotes written for this concept site. A real site would show real Google reviews.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">Questions</h2>
+      </div>
+      <div class="faq">
+        <details><summary>How often should I service my aircon?</summary><p>Every 3 months if you use it daily, every 6 months if you use it now and then. A chemical wash once a year keeps it from smelling.</p></details>
+        <details><summary>How long does a visit take?</summary><p>About 30 to 45 minutes a unit for general servicing, and about 1.5 hours a unit for a chemical wash.</p></details>
+        <details><summary>Do I need to be home?</summary><p>Someone over 18 needs to let us in and check the work at the end. It does not have to be you.</p></details>
+        <details><summary>How do I pay?</summary><p>PayNow or cash, after the job is done and you are happy with it.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div>
+        <h2 id="contact-title">Send us a photo</h2>
+        <p class="lede">Show us the unit and tell us what it is doing. Kelvin replies with a fixed price and the earliest slot.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#" data-demo="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp a photo</a>
+          <a class="btn btn-soft" href="#" data-demo="call">Call us</a>
+        </div>
+      </div>
+      <ul class="hours" aria-label="Opening hours">
+        <li>Monday to Friday <span>9am to 8pm</span></li>
+        <li>Saturday <span>9am to 6pm</span></li>
+        <li>Sunday and public holidays <span>Closed</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Northbreeze Aircon, Kelvin and Ah Meng are invented. This is a concept site by <a href="https://jeremyleo.netlify.app/work-with-me/">Jeremy Leo</a>.</p>
+    <p>Photo from <a href="https://unsplash.com">Unsplash</a>.</p>
+  </div>
+</footer>
+
+<div class="dock" aria-label="Contact">
+  <a class="btn btn-main" href="#" data-demo="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+  <a class="btn btn-soft" href="#" data-demo="call">Call</a>
+</div>
+<ol class="toasts" id="toasts" aria-live="polite" aria-label="Notifications"></ol>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></symbol></svg>
+
+<script>
+var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Promotions hide themselves after their end date.
+document.querySelectorAll('[data-ends]').forEach(function (el) {
+  if (new Date() > new Date(el.dataset.ends)) el.remove();
+});
+
+// Rubber band past an edge (DESIGN.md > Motion).
+function rubber(o, d) { return o * d * 0.55 / (d + 0.55 * Math.abs(o)); }
+// Critically damped spring from x0 back to 0, starting at the release velocity v0 (px/s).
+function spring(x0, v0, set, done) {
+  if (reduce.matches) { set(0); return done(); }
+  var w = 2 * Math.PI / 0.35, t0 = performance.now();
+  requestAnimationFrame(function step(now) {
+    var t = (now - t0) / 1000, x = (x0 + (v0 + w * x0) * t) * Math.exp(-w * t);
+    if (t > 0.05 && Math.abs(x) < 0.3) { set(0); return done(); }
+    set(x); requestAnimationFrame(step);
+  });
+}
+
+// Toasts (ported from sonner, see the CSS note).
+var stack = document.getElementById('toasts'), hovering = false;
+function live() { return [].filter.call(stack.children, function (t) { return t.dataset.state !== 'leave'; }); }
+function restack() {
+  live().forEach(function (t, i) { t.style.setProperty('--i', i); t.toggleAttribute('data-front', i === 0); t.toggleAttribute('data-hidden', i > 2); });
+}
+function run(t) { if (hovering || t.paused === false) return; t.paused = false; t.started = Date.now(); t.timer = setTimeout(function () { dismiss(t); }, t.left); }
+function hold(t) { if (t.paused) return; t.paused = true; clearTimeout(t.timer); t.left -= Date.now() - t.started; }
+function dismiss(t) {
+  if (t.dataset.state === 'leave') return;
+  clearTimeout(t.timer); t.dataset.state = 'leave'; restack();
+  setTimeout(function () { t.remove(); }, 400);
+}
+function toast(text) {
+  var t = document.createElement('li');
+  t.className = 'toast'; t.dataset.state = 'enter'; t.left = 4000; t.paused = true;
+  t.appendChild(document.createElement('span')).textContent = text;
+  stack.prepend(t); restack();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { delete t.dataset.state; }); });
+  run(t);
+}
+stack.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; hovering = true; live().forEach(hold); });
+stack.addEventListener('pointerleave', function () { hovering = false; live().forEach(run); });
+stack.addEventListener('pointerdown', function (e) {
+  var t = e.target.closest('.toast');
+  if (!t || !t.hasAttribute('data-front') || t.classList.contains('dragging')) return; // one finger at a time
+  t.setPointerCapture(e.pointerId); t.classList.add('dragging'); hold(t);
+  var y0 = e.clientY, h = t.offsetHeight, dy = 0, samples = [[e.timeStamp, 0]];
+  function move(ev) {
+    var raw = ev.clientY - y0;
+    dy = raw > 0 ? raw : rubber(raw, h); // down follows the finger, up resists
+    t.style.setProperty('--drag', dy + 'px');
+    samples.push([ev.timeStamp, dy]); if (samples.length > 5) samples.shift();
+  }
+  function up() {
+    t.removeEventListener('pointermove', move); t.removeEventListener('pointerup', up); t.removeEventListener('pointercancel', up);
+    var a = samples[0], b = samples[samples.length - 1], v = (b[1] - a[1]) / Math.max(1, b[0] - a[0]);
+    if (dy >= 45 || (dy > 0 && v > 0.11)) { t.classList.remove('dragging'); return dismiss(t); }
+    spring(dy, v * 1000, function (x) { t.style.setProperty('--drag', x + 'px'); }, function () { t.classList.remove('dragging'); run(t); });
+  }
+  t.addEventListener('pointermove', move); t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+});
+
+// Demo buttons explain instead of contacting anyone.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('[data-demo]');
+  if (!a) return;
+  e.preventDefault();
+  toast('Demo only: on a real site this opens ' + (a.dataset.demo === 'call' ? 'the phone dialler' : 'WhatsApp') + ' to the business.');
+});
+
+// Mould spots on the "before" photo: patchy clusters along both edges of the vent.
+// Seeded, so every visit draws the same spots. Coordinates are the photo's (900 x 635).
+(function () {
+  var g = document.querySelector('.compare .mould');
+  if (!g) return;
+  var seed = 11;
+  function rand() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  function bell() { return (rand() + rand() + rand() - 1.5) / 1.5; }
+  var centers = [], out = '';
+  for (var c = 0; c < 13; c++) centers.push(70 + rand() * 760);
+  for (var i = 0; i < 520; i++) {
+    var x = centers[i % 13] + bell() * 34, y = (rand() < .55 ? 268 : 298) + bell() * 7, rx = .7 + rand() * 1.8;
+    out += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + (rx * (.5 + rand() * .5)).toFixed(1) + '" transform="rotate(' + (rand() * 180 | 0) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" opacity="' + (.35 + rand() * .55).toFixed(2) + '"/>';
+  }
+  g.innerHTML = out;
+})();
+
+// Before/after slider: drag anywhere (1:1 from where you grab), or use the arrow keys.
+document.querySelectorAll('.compare').forEach(function (c) {
+  var knob = c.querySelector('.knob'), after = c.querySelector('.after'), divider = c.querySelector('.divider'), pos = 50, dragging = false;
+  knob.setAttribute('role', 'slider'); knob.tabIndex = 0;
+  knob.setAttribute('aria-label', 'Before and after');
+  knob.setAttribute('aria-valuemin', 0); knob.setAttribute('aria-valuemax', 100);
+  function set(p) {
+    pos = Math.min(100, Math.max(0, p));
+    after.style.clipPath = 'inset(0 0 0 ' + pos + '%)'; // set on the layers themselves, not via a parent variable
+    divider.style.transform = 'translateX(' + pos + '%)';
+    knob.setAttribute('aria-valuenow', Math.round(pos));
+    knob.setAttribute('aria-valuetext', Math.round(100 - pos) + '% after');
+  }
+  set(50);
+  c.addEventListener('pointerdown', function (e) {
+    if (dragging) return; // one finger at a time
+    dragging = true;
+    var w = c.offsetWidth, x0 = e.clientX;
+    if (e.pointerType === 'mouse' && !knob.contains(e.target)) set((e.clientX - c.getBoundingClientRect().left) / w * 100);
+    var p0 = pos;
+    c.setPointerCapture(e.pointerId);
+    function move(ev) { set(p0 + (ev.clientX - x0) / w * 100); }
+    function up() { dragging = false; c.removeEventListener('pointermove', move); c.removeEventListener('pointerup', up); c.removeEventListener('pointercancel', up); }
+    c.addEventListener('pointermove', move); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  });
+  knob.addEventListener('keydown', function (e) {
+    var k = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[e.key];
+    if (k) set(pos + k); else if (e.key === 'Home') set(0); else if (e.key === 'End') set(100); else return;
+    e.preventDefault();
+  });
+});
+
+</script>
+</body>
+</html>

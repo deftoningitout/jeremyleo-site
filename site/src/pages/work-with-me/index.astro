@@ -1,0 +1,210 @@
+---
+import ThemeScript from '../../components/ThemeScript.astro';
+import Header from '../../components/Header.astro';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jeremy Leo: small websites, built by hand</title>
+  <meta name="description" content="I build small websites by hand: one-page sites, small multi-page sites, and fixes. Fixed price agreed before any work starts.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#28221e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jeremy Leo: small websites, built by hand">
+  <meta property="og:description" content="One-page sites, small multi-page sites, and fixes. Fixed price agreed before any work starts.">
+  <!-- Link previews (WhatsApp, LinkedIn, iMessage). The image needs a full
+       address, so it only shows once this version is live on Netlify. -->
+  <meta property="og:url" content="https://jeremyleo.netlify.app/work-with-me/">
+  <meta property="og:image" content="https://jeremyleo.netlify.app/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jeremy Leo: I study electrical engineering and build websites for fun.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8482b'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23f6f1e8' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Runs before the page paints, so a saved light/dark choice (shared with the
+       main site) applies with no flash. Without JavaScript the page follows the
+       device's setting instead. -->
+  <ThemeScript />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <Header brandHref="#top">
+      <a href="#what">What I build</a>
+      <a href="#work">Work</a>
+      <a href="/">Portfolio</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </Header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Taking small jobs</p>
+      <h1 id="hero-title">Small websites, <em>built by hand</em>.</h1>
+      <p class="lede">
+        A one-page site that loads fast and works on a phone, or a small site with a
+        few pages. No templates, no plugins to break, no monthly fee to keep it alive.
+      </p>
+      <p class="actions">
+        <a class="button" href="#contact">Tell me what you need</a>
+        <a class="button button-ghost" href="/">See my work</a>
+      </p>
+      <ul class="claims">
+        <li>One-page sites from S$450</li>
+        <li>Ready in one to two weeks</li>
+        <li>Fixed price agreed first</li>
+      </ul>
+    </section>
+
+    <!-- ============ WHAT I BUILD ============ -->
+    <section class="section" id="what" aria-labelledby="what-title">
+      <h2 id="what-title">What I build</h2>
+      <p class="section-note">Three kinds of job, mostly for small businesses and people working on their own.</p>
+
+      <!-- Side by side for comparing; a sideways swipe on phones (see styles.css, 8b).
+           Each button opens an email to the work address with the job in the subject. -->
+      <ul class="price-cols">
+        <li class="price-col">
+          <h3 class="price-title">A one-page site</h3>
+          <p class="price"><span class="price-from">From</span> <span class="price-figure"><span class="price-amount">S$450</span></span></p>
+          <p class="price-note">
+              For a shop, a service, an event or a personal page. Everything on one
+              screen-scroll: what you do, proof, prices if you have them, and how to
+              reach you.
+          </p>
+          <a class="button button-ghost price-ask" href="mailto:jeremyworkwithme@gmail.com?subject=Asking%20about%20a%20one-page%20site&amp;body=Hi%20Jeremy%2C%20I%20would%20like%20to%20ask%20about%20a%20one-page%20site.">Ask about a one-page site</a>
+        </li>
+        <li class="price-col">
+          <h3 class="price-title">A small site with a few pages</h3>
+          <p class="price"><span class="price-from">From</span> <span class="price-figure"><span class="price-amount">S$900</span></span></p>
+          <p class="price-note">
+              Home, about, contact, and a page or two of content. Enough to look real
+              without becoming a thing you have to maintain.
+          </p>
+          <a class="button button-ghost price-ask" href="mailto:jeremyworkwithme@gmail.com?subject=Asking%20about%20a%20small%20site%20with%20a%20few%20pages&amp;body=Hi%20Jeremy%2C%20I%20would%20like%20to%20ask%20about%20a%20small%20site%20with%20a%20few%20pages.">Ask about a small site</a>
+        </li>
+        <li class="price-col">
+          <h3 class="price-title">A fix or a tidy-up</h3>
+          <p class="price"><span class="price-figure"><span class="price-amount">S$100</span><span class="price-unit">/hour</span></span></p>
+          <p class="price-note">
+              Something broken, slow, or looking dated on a site you already have.
+              I find what is wrong, say what it costs, and fix that. Two-hour minimum.
+          </p>
+          <a class="button button-ghost price-ask" href="mailto:jeremyworkwithme@gmail.com?subject=Asking%20about%20a%20fix%20or%20a%20tidy-up&amp;body=Hi%20Jeremy%2C%20I%20would%20like%20to%20ask%20about%20a%20fix%20or%20a%20tidy-up.">Ask about a fix</a>
+        </li>
+      </ul>
+      <p class="price-hint" aria-hidden="true">Swipe to see all three →</p>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
+      <p class="section-note">Four examples. The rest is on my main site.</p>
+
+      <ul class="rows">
+        <li class="row">
+          <div class="row-main">
+            <h3 class="row-title">Cedarline Tuition</h3>
+            <p class="row-note">
+              A concept site for an invented math tuition centre: class times and fees by
+              level, a marked worksheet to show how the tutors teach, and booking by WhatsApp.
+            </p>
+          </div>
+          <p class="row-meta">
+            <a class="row-link" href="/demos/cedarline/">Have a look</a>
+          </p>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <h3 class="row-title">Northbreeze Aircon</h3>
+            <p class="row-note">
+              A concept site for an invented aircon servicing business: pick what your aircon is
+              doing and get the likely fix and price, a before and after you can drag, and booking by WhatsApp.
+            </p>
+          </div>
+          <p class="row-meta">
+            <a class="row-link" href="/demos/northbreeze/">Have a look</a>
+          </p>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <h3 class="row-title">Corner Shop</h3>
+            <p class="row-note">
+              A prototype storefront for a second-hand seller: one-off stock, postage
+              or collection, ordering by message. Built to test the design before a
+              single item went on sale.
+            </p>
+          </div>
+          <p class="row-meta">Prototype</p>
+        </li>
+        <li class="row">
+          <div class="row-main">
+            <h3 class="row-title">My own site</h3>
+            <p class="row-note">
+              The site this one borrows its manners from: a few pages, one stylesheet, one
+              small script, built with Astro, and a written guide to how it works.
+            </p>
+          </div>
+          <p class="row-meta">
+            <a class="row-link" href="/">Have a look</a>
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <p class="section-note">Short jobs, so the process is short too.</p>
+
+      <ol class="steps">
+        <li><span class="step-text"><strong>You tell me what it is for</strong> and who it is for. A few messages is enough to start.</span></li>
+        <li><span class="step-text"><strong>I send a fixed price and a date</strong> before any work begins. Half is paid to start, the rest when the site goes live.</span></li>
+        <li><span class="step-text"><strong>You get the site and the files</strong>, plus a short walkthrough of how to change text and images yourself.</span></li>
+      </ol>
+
+      <p class="fine">
+        I am a student, so I take small jobs, answer my own messages, and price them
+        for people who do not have a big budget. I would rather do a small site well
+        than a big one badly.
+      </p>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p class="section-note">Tell me what you have in mind. If I am not the right person, I will say so.</p>
+
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">Email</span>
+          <a href="mailto:jeremyworkwithme@gmail.com">jeremyworkwithme@gmail.com</a>
+        </li>
+        <li>
+          <span class="contact-label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/jeremy-leo-a4b276376/" rel="noopener noreferrer">jeremy-leo-a4b276376</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Jeremy Leo, Singapore. Sites are written by hand, in HTML and CSS.</p>
+    <p class="footer-links">
+      <a href="/">Main site</a>
+      <a href="#top">Back to top</a>
+    </p>
+  </footer>
+
+  <!-- The main site's script: here it only runs the light/dark button
+       (its other parts look for things this page doesn't have and skip). -->
+  <script is:inline src="../script.js"></script>
+</body>
+</html>

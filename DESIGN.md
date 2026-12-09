@@ -1,0 +1,188 @@
+# DESIGN.md
+
+Design rules for this project. Read this before building or changing any UI.
+
+Three surfaces live here: the **portfolio** at the repo root, the **shop demo** in
+`shop-demo/`, and **demo sites for invented businesses** in `demos/` (sales samples for
+cold-email leads). They share the rules below and keep separate palettes.
+
+Rules marked *(skill)* come from the installed design skills at the owner's request. Rules
+marked *(inferred)* are my explanation of a correction the owner made without giving a
+reason: confirm or replace them.
+
+---
+
+## Layout
+
+- **Every block on a page hangs off one rail.** A section constrains itself with
+  `max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline:
+  var(--gutter)`. Children inherit that edge. Never give a child `margin-inline: auto` or
+  `margin-inline: 0` to position it: that produces two or three competing left edges.
+  Why: with edges disagreeing, the page reads as unfinished but nothing looks broken enough
+  to name. *(inferred, confirmed by the owner as "still don't like it but I can't tell why")*
+  <!-- 2026-11-23: "this part is rather unsightly" then "i kinda still dont like it but i cant TELL why" -->
+- **Prose caps at `--measure` (34rem).** Structural blocks (rows, steps, grids, splits) use
+  the full rail width. A 1,000px line of text is not a layout, and a 544px table row is not
+  a table.
+- **Sections are separated by a single hairline** (`border-top: 1px solid var(--line)`), not
+  by cards, shadows or background bands.
+
+## Typography
+
+- **System font stacks only.** No webfonts, no `@import`, no Google Fonts: it is the reason
+  the pages load instantly and work offline. Display serif is a system stack
+  (`Iowan Old Style`, `Palatino`, Georgia); body is the system sans.
+- **Item titles clamp to two lines** (`-webkit-line-clamp: 2`). Why: a four-line title pushes
+  the price and the action out of view on a phone.
+  <!-- 2026-11-23: "Clamp" -->
+- **Prices use `font-variant-numeric: tabular-nums`** so figures line up column to column.
+- **Prices on the Hire me page use the heading serif.** Do not suggest other price fonts.
+  Why: the owner looked at alternatives and settled it.
+  <!-- 2026-11-30: "i mean serif is honestly fine" -->
+- Body 17px, line-height 1.6, headings 1.1. Display tops out under 6rem.
+
+## Color
+
+- **One accent per page, locked.** No second accent for a status badge, a hover, or a
+  section. Everything else is the neutral ramp.
+- **Tokens only.** Every colour is a `--token` in `:root`. On the portfolio and Hire me page,
+  the dark values go in `@media (prefers-color-scheme: dark)`. Demo sites are light only (see
+  Demo sites). No hex in a component rule.
+- **Contrast is measured, not eyeballed.** Body text ≥ 4.5:1, large text ≥ 3:1, in both
+  modes. Record the numbers when you change a palette.
+- Palettes in use: portfolio terracotta on warm paper; shop demo brick on cool paper with
+  olive ink.
+- **Dark mode is "Cocoa" on the portfolio and the Hire me page** (`--paper: #28221e`),
+  picked 30 Nov 2026 because the old near-black (`#12100e`) felt too dark. Contrast on
+  paper: ink 13.5, ink-soft 10.3, muted 6.4, accent-ink 9.2, button text on accent 4.8.
+  Text on an accent background uses `var(--paper)`, never `#fff` (white is 3.3:1 on Cocoa's
+  accent). The shop demo keeps its own palette.
+
+## Copy
+
+- **The owner's specified copy ships verbatim.** "New Arrivals!" keeps its exclamation mark;
+  items stay "Item A", "Item B", "Item C". Do not polish, re-case, or "improve" words the
+  owner chose. Why: their words are the brief, and a silent rewrite is a bug they have to
+  find. Exception (8 Dec 2026): copy that describes the site itself is kept true when the site
+  changes (AGENTS.md).
+  <!-- 2026-11-23: "instead of stock names just put 'item A B C' and a section wheres its 'New Arrivals!'" -->
+- **No em dashes (U+2014) anywhere**, including headings, captions and alt text. Use a colon,
+  comma, full stop or parentheses. *(skill)*
+- **Empty state message: "Nothing in stock right now."** Shown only when a list has no items.
+  <!-- 2026-11-23: "Nothing in stock right now" -->
+- Button labels are verb + object: "See new arrivals", not "New arrivals".
+- **Anything that represents the main site reads as a portfolio**: the main page, link
+  previews, the social card, page titles and descriptions. Sales or hiring wording ("work
+  with me", prices, calls to book) belongs only on `/work-with-me/`. The one exception is
+  the "Hire me" nav link that leads there.
+  Why: it is the owner's portfolio first; the Hire me page is one part of it.
+  <!-- 2026-11-30: "its still my portfolio not a "PLEASE LET ME WORK WITH YOU" card, it should reflect that" -->
+
+## Interaction
+
+- **Hover styles live inside `@media (hover: hover) and (pointer: fine)`.** Anything else
+  leaves hover stuck after a tap on a phone.
+- **Every button and button-like link shrinks on press: `transform: scale(0.97)` on
+  `:active`, `140ms var(--ease-out)`. No exceptions.** Plus `touch-action: manipulation`, and
+  touch targets at least 44px tall under `(pointer: coarse)`.
+  Why: the owner asked for it twice (30 Nov and 2 Dec); a press must show it landed.
+  <!-- 2026-12-02: "press feedback" -->
+- **The portfolio and the Hire me page always have the same header controls**: the sun/moon
+  theme button (both read and write the same saved `theme` choice) and the same phone menu
+  (one row, scrolls sideways). A control added to one page is added to the other in the
+  same change.
+  Why: the two pages should feel like one site, the owner's.
+  <!-- 2026-11-30: "how come the second page doesnt have a designated bright/dark mode button" / "fix it to match"; why confirmed 2026-12-01 -->
+- **The shop demo ships no JavaScript.** Its dark theme is the system preference; there is
+  nothing to toggle and nothing to break.
+
+## Motion
+
+Values in use: `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, 140ms for press and hover,
+200ms for small reveals. Everything here still obeys `prefers-reduced-motion` (fades stay,
+movement goes) unless a rule says otherwise.
+
+- **Steppers slide in the direction of travel, never cross-fade.** Next enters from the
+  right, Back from the left, and the leaving step exits the opposite way, with `transform`.
+  Under `prefers-reduced-motion` the step change is a short opacity fade instead.
+  Why *(inferred)*: the direction tells you where you are in the sequence; a fade hides it.
+  <!-- 2026-12-02: "dont fade between steps in a stepper, i want directional sliders" -->
+- **Anything that opens or closes animates to its real height (`height: auto`), 200ms
+  `var(--ease-out)`. It never jumps.** For `<details>`: `interpolate-size: allow-keywords` on
+  `:root` and a transition on `::details-content`. Browsers without support just open
+  instantly, which is fine.
+  Why *(inferred)*: a jump shoves the text below under the reader's eye.
+  <!-- 2026-12-02: "smooth height: auto" -->
+- **Move things with `transform` and `opacity` only. Never animate `left`, `top`, `right`,
+  `bottom`, `margin`, `width` or `height`.** The one exception is the open/close height above.
+  `check-before-upload.js` enforces this.
+  Why *(inferred)*: phones animate `transform` on the GPU; layout properties stutter.
+  <!-- 2026-12-02: "transform, not left" -->
+- **The light/dark theme button switches instantly, with no transition.**
+  Why *(inferred)*: it is pressed often, and a fade only makes you wait.
+  Supersedes the 250ms view-transition cross-fade added on 30 Nov 2026.
+  <!-- 2026-12-02: "instant theme switch" -->
+- **Tooltips: the first one waits before showing; once one is open, moving to a neighbour
+  shows it at once with no animation.** Native `title=` tooltips cannot do this, so any
+  tooltip that matters is hand-built.
+  Why *(inferred)*: once you are reading tooltips, waiting each time is friction.
+  <!-- 2026-12-02: "tooltip skip delay" -->
+- **Anything dragged or flicked (sliders, swipe rows, sheets) settles with a spring that
+  starts at the finger's release velocity, never a fixed-duration ease.** Critically damped
+  (no bounce) by default; a slight bounce only after a flick. Hand-written or
+  GSAP (InertiaPlugin, Draggable), whichever is smaller.
+  Why *(inferred)*: a gap between finger speed and animation speed is what feels fake.
+  <!-- 2026-12-02: "velocity springs" -->
+- **Dragging past the first or last item resists progressively and springs back; never a
+  hard stop.** Use `overshoot * d * 0.55 / (d + 0.55 * |overshoot|)` (d = the dragged
+  element's size).
+  Why *(inferred)*: a hard stop feels frozen; resistance says "that's the end".
+  <!-- 2026-12-02: "rubber banding" -->
+
+## Process
+
+- **Never ship the first version.** Render the page and look at it before saying it is done.
+  `chrome --headless --screenshot` is enough, at desktop width and inside a ~320px frame for
+  phone width.
+- **Test with worst-case data**, not demo data: long names, unbreakable stock codes, CJK and
+  emoji, four-digit prices, a count of one, and an empty list. `shop-demo/worst-case.html`
+  is the harness (dev only, `noindex`).
+- **Cards are not the default.** Group with hairlines and space unless elevation carries
+  real hierarchy. No identical card grids.
+- **One section-number device per page at most**, and only when the order carries meaning.
+
+## Demo sites
+
+- **Demo sites for invented businesses always have real visuals: free Unsplash photos
+  hotlinked from `images.unsplash.com`, or inline SVG illustrations. Never a page of only
+  text and cards.** Every photo carries a visible "Photo: Unsplash" credit linking to its
+  Unsplash page. Never use `plus.unsplash.com` (Unsplash+ is paid).
+  Why *(inferred)*: a demo only sells the owner's work if it looks like a finished business site.
+  <!-- 2026-12-02: "so, that is what u have produced?" about a text-and-cards aircon demo -->
+- **Demo sites never use the stock landing-page kit: no "Sound familiar?" problem grid, no
+  ★★★★★ rows, no slogan headline, no dot-separated taglines or facts bars, no tick-mark
+  "Why us" lists.** Each demo leads with one real object from that business's world (Cedarline:
+  a marked worksheet), has a named person behind it, uses plain specific copy (what, where, for
+  whom, when), and takes its colours from the trade's own materials, never cream with
+  terracotta or orange. Two demos never share the same section order.
+  `check-before-upload.js` stops on ★, " · " and "Sound familiar" in `demos/`.
+  Why *(inferred)*: a demo that looks generated undercuts "Small websites, built by hand" on
+  the Hire me page and reads as cheap to a lead.
+  <!-- 2026-12-08: "i fear it still looks really AI"; after the Cedarline pass: "yea, it does" -->
+- **Demo sites are light only:** `color-scheme: light`, no dark theme.
+  Why *(inferred)*: real small-business sites are almost always light, and it halves the work.
+  <!-- 2026-12-08: "no i want it to be a light mode?" (Cedarline); all demos per "write all" -->
+- **Demo reviews or messages may scroll as a slow marquee:** about 80s a loop, paused on hover,
+  on hold and by a visible Pause button; with reduced motion or no JS, a row you swipe. The
+  content is specific to the business (Cedarline: WhatsApp-style parent chats), never star cards.
+  Why: Jeremy liked the moving list. *(inferred)* The motion was fine; star cards were the tell.
+  <!-- 2026-12-08: "i liked the moving review list just now, would that be possible to be added back?" -->
+
+## Shipped decisions, do not re-litigate
+
+- The shop demo has **no checkout**. Ordering is by message, with payment by PayNow or a
+  payment link, because a hand-rolled checkout is the one part of a shop that cannot be
+  made safe by a prototype.
+- The shop demo stays **out of the portfolio deploy**: the site build (`site/dist`) holds only the
+  portfolio, the Hire me page, the CV PDF and the demos copied in from `demos/`.
+- The shop's photographs are **placeholders** and are labelled as such in the page copy.

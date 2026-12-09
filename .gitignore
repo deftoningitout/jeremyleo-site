@@ -1,0 +1,37 @@
+# Windows / macOS junk
+Thumbs.db
+desktop.ini
+.DS_Store
+*.lnk
+
+# Editor scratch files
+*~
+*.bak
+*.tmp
+
+# Personal documents: phone numbers and addresses must never be committed,
+# in case this repository is ever pushed somewhere public.
+cv/
+
+# Netlify upload zips (rebuilt from site-to-upload each time)
+site-upload-*.zip
+
+# Astro build output and packages (built outside OneDrive, see site/build-and-zip.sh)
+node_modules/
+site/dist/
+.astro/
+
+# TP application kit: personal (result slips, plans). Never on GitHub.
+tp-application/
+
+# Private: stays on this laptop, never goes to GitHub (9 Dec 2026).
+# The old history (it contains the phone number) is archived here, not deleted.
+.git-private-history/
+AGENTS.md
+HANDOFF.md
+HANDOFF-outreach-and-demos.md
+client-*
+friend-shop-plan.md
+shop-demo/
+screenshots/
+preview/

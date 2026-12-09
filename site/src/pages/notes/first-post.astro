@@ -1,0 +1,92 @@
+---
+import ThemeScript from '../../components/ThemeScript.astro';
+import Header from '../../components/Header.astro';
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Learning Journey: Jeremy Leo</title>
+  <meta name="description" content="What two dollars of AI tokens taught me about building a website.">
+  <!-- Link previews (WhatsApp, LinkedIn, iMessage). The image needs a full
+       address, so it only shows once this version is live on Netlify. -->
+  <meta property="og:url" content="https://jeremyleo.netlify.app/notes/first-post.html">
+  <meta property="og:image" content="https://jeremyleo.netlify.app/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jeremy Leo: I study electrical engineering and build websites for fun.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f1e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#28221e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8482b'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23f6f1e8' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+
+  <ThemeScript />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <Header brandHref="../index.html">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#notes">Notes</a>
+      <a href="../index.html#contact">Contact</a>
+    </Header>
+
+  <main id="main">
+    <article class="article">
+      <header class="article-header">
+        <a class="back-link" href="../index.html#notes">← All notes</a>
+        <p class="article-meta">
+          <time datetime="2026-11-22">22 November 2026</time>
+          <span aria-hidden="true">·</span>
+          <span>1 min read</span>
+        </p>
+        <h1>My Learning Journey</h1>
+        <p class="article-lede">
+          I was bored, and I wanted to see whether a cheap AI tool could teach me
+          to build websites.
+        </p>
+      </header>
+
+      <div class="prose">
+        <p>
+          I spent $2 on tokens for a well-known AI tool to see if it could help me
+          learn coding and website building. Here’s how it went: well enough that I
+          learned a lot: about using AI to learn, and about building sites.
+        </p>
+
+        <p>
+          What surprised me was how much it helped for $2. I expected to waste my
+          money; instead I stayed interested.
+        </p>
+
+        <h2>What I’d do differently</h2>
+
+        <p>
+          I was afraid I was wasting my time. I wasn’t, but next time I’ll research
+          a tool before I spend on it.
+        </p>
+      </div>
+
+      <footer class="article-footer">
+        <p>Thanks for reading. Find me on <a href="https://www.linkedin.com/in/jeremy-leo-a4b276376/" rel="noopener noreferrer" target="_blank">LinkedIn</a>.</p>
+        <a class="button button-ghost" href="../index.html#notes">← Back to all notes</a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year">2026</span> Jeremy Leo. Built by hand with HTML, CSS, and a little JavaScript, put together with Astro.</p>
+    <p class="footer-links">
+      <a href="https://www.linkedin.com/in/jeremy-leo-a4b276376/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+      <a href="../index.html#top">Back to top ↑</a>
+    </p>
+  </footer>
+
+  <script is:inline src="../script.js"></script>
+</body>
+</html>

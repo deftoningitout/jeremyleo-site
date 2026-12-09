@@ -1,0 +1,954 @@
+/* ==========================================================================
+   Jeremy Leo — personal site
+   One stylesheet, organised top to bottom:
+   1. Design tokens     2. Reset        3. Base type
+   4. Layout            5. Header       6. Hero
+   7. Sections          8. Work         9. About
+   10. Notes            11. Contact     12. Footer
+   13. Small utilities  14. Responsive  15. Preferences
+   ========================================================================== */
+
+/* 1. Design tokens ------------------------------------------------------- */
+/* Every colour and font lives here. Change these and the whole site changes. */
+
+:root {
+  --paper: #f6f1e8;
+  --paper-2: #efe7d9;
+  --ink: #241d17;
+  --ink-soft: #5e4128;
+  --muted: #6b5f52;
+  --line: #ddd1bf;
+  --accent: #b8482b;
+  --accent-ink: #473530;
+  --accent-soft: rgba(184, 72, 43, 0.1);
+  --shadow: 0 1px 2px rgba(23, 19, 16, 0.05), 0 12px 32px -16px rgba(23, 19, 16, 0.25);
+
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --measure: 34rem;
+  --page: 68rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --radius: 3px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur: 200ms;
+}
+
+/* Dark: "Cocoa", the same palette as the Hire me page (picked 30 Nov 2026
+   over the old near-black #12100e). Contrast on --paper: ink 13.5,
+   ink-soft 10.3, muted 6.4, accent-ink 9.2; button text on --accent 4.8. */
+[data-theme="dark"] {
+  --paper: #28221e;
+  --paper-2: #322b26;
+  --ink: #f5ede2;
+  --ink-soft: #dad0c2;
+  --muted: #b0a393;
+  --line: #463c35;
+  --accent: #e06d3a;
+  --accent-ink: #f6b89c;
+  --accent-soft: rgba(224, 109, 58, 0.16);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.8);
+}
+
+/* 2. Reset --------------------------------------------------------------- */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 6rem;
+}
+
+body,
+h1, h2, h3, p, dl, dd, figure, blockquote { margin: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Theme flip is instant (DESIGN.md > Motion). script.js adds .theme-switching
+   for one style pass so no hover or colour transition fades the change. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after { transition: none !important; }
+
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover { color: var(--accent-ink); }
+}
+
+/* Press feedback for every link, so a tap visibly lands. Buttons have
+   their own (a scale dip), and their text must stay readable on ink. */
+a:not(.button):active {
+  color: var(--accent);
+  transition-duration: 0ms; /* lands instantly; the release fades */
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+/* 3. Base type ----------------------------------------------------------- */
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 7.2vw, 4.9rem);
+  letter-spacing: -0.03em;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--accent-ink);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+}
+
+p { text-wrap: pretty; }
+
+/* 3b. (section numbers removed: the work list carries its own index) */
+
+/* 4. Layout -------------------------------------------------------------- */
+
+main,
+.site-header,
+.site-footer {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  border-top: 1px solid var(--line);
+}
+
+/* 5. Header -------------------------------------------------------------- */
+
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  translate: -50% -120%;
+  z-index: 100;
+  padding: 0.7rem 1.1rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 0 0 var(--radius) var(--radius);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.skip-link:focus { translate: -50% 0; color: var(--paper); }
+
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: transparent;
+  z-index: 60;
+}
+
+#progress-bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  /* Scaled, not resized: transform skips layout. No transition, so the bar
+     tracks the scroll exactly instead of trailing behind it. */
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Where the browser supports it, CSS drives the bar from the scroll
+   position, off the main thread. script.js only steps in elsewhere. */
+@keyframes progress-grow {
+  to { transform: scaleX(1); }
+}
+
+@supports (animation-timeline: scroll()) {
+  #progress-bar {
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  background: var(--paper);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-stuck { border-bottom-color: var(--line); }
+/* The divider fades in rather than popping on as you leave the top. */
+.site-header { transition: border-bottom-color 200ms ease; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius);
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover .brand-mark { background: var(--accent); }
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.4rem;
+  font-size: 0.875rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding-block: 0.25rem;
+  border-bottom: 1px solid transparent;
+  /* The scrollspy underline fades between links instead of jumping. */
+  transition: color 0.2s ease, border-bottom-color 150ms ease;
+}
+
+/* The one nav item that leaves this site. */
+.site-nav a.nav-hire {
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.site-nav a.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--ink-soft);
+  touch-action: manipulation;
+  transition: border-color 0.2s ease, color 0.2s ease,
+              scale 140ms var(--ease-out);
+}
+
+.theme-toggle:active { scale: 0.95; }
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.icon { width: 1.05rem; height: 1.05rem; }
+[data-theme="dark"] .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: none; }
+
+/* 6. Hero ---------------------------------------------------------------- */
+
+.hero {
+  padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 6vw, 5rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.6rem;
+}
+
+.status-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #3f8f5f;
+  box-shadow: 0 0 0 3px rgba(63, 143, 95, 0.18);
+}
+
+.hero h1 { max-width: 18ch; }
+
+.lede {
+  max-width: 38rem;
+  margin-top: 1.9rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  color: var(--ink-soft);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.4rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, color 0.2s ease, translate 200ms var(--ease-out),
+              transform 140ms var(--ease-out);
+}
+
+/* Press feedback: a 3% dip, same as .button on the services page. */
+.button:active { transform: scale(0.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper); /* 4.7:1 light, 4.8:1 dark; #fff was 3.3:1 on Cocoa */
+    translate: 0 -2px;
+  }
+}
+
+.button-ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-ghost:hover {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+}
+
+.button-small { padding: 0.6rem 1rem; font-size: 0.82rem; }
+
+/* Hero entrance: one short rise, staggered, so the page arrives instead of
+   appearing. Reduced motion turns it into a jump cut. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero .eyebrow,
+.hero h1,
+.hero .lede,
+.hero .hero-actions {
+  animation: rise 500ms var(--ease-out) both;
+}
+
+.hero h1 { animation-delay: 70ms; }
+.hero .lede { animation-delay: 160ms; }
+.hero .hero-actions { animation-delay: 250ms; }
+
+/* 7. Section headings ---------------------------------------------------- */
+
+.section-head {
+  margin-bottom: 2.75rem;
+}
+
+.section-note {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 32rem;
+}
+
+.section-foot {
+  margin-top: 2.25rem;
+  font-size: 0.95rem;
+}
+
+.text-link {
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover { border-bottom-color: var(--accent); }
+}
+
+/* 8. Work grid ----------------------------------------------------------- */
+
+.work-list {
+  border-top: 1px solid var(--line);
+}
+
+.work-row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem 1.5rem;
+  padding-block: 1.7rem;
+  border-bottom: 1px solid var(--line);
+  transition: background-color var(--dur) ease;
+}
+
+.work-index {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.work-main { max-width: 34rem; }
+
+.work-title {
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  transition: color var(--dur) ease;
+}
+
+.work-desc {
+  margin-top: 0.5rem;
+  font-size: 0.925rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-self: end;
+}
+
+.tags li {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 0.16rem 0.45rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-row:hover { background: var(--paper-2); }
+  .work-row:hover .work-title { color: var(--accent-ink); }
+}
+
+@media (max-width: 760px) {
+  .work-row {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.5rem 0.9rem;
+  }
+
+  .tags {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+/* 9. About --------------------------------------------------------------- */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.portrait {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--accent);
+  box-shadow: var(--shadow);
+  aspect-ratio: 5 / 6;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-copy h2 { margin-bottom: 1.5rem; }
+
+.about-copy p {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+  margin-bottom: 1rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.facts dd { font-size: 0.9rem; }
+
+/* 10. Notes -------------------------------------------------------------- */
+
+.notes-list { border-top: 1px solid var(--line); }
+
+.notes-list > li { border-bottom: 1px solid var(--line); }
+
+.note {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1.35rem 0.4rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+/* The text slides on hover with translate, not padding: padding would
+   re-lay-out the row on every frame. */
+.note-date,
+.note-body {
+  transition: translate 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.note:hover { background: var(--paper-2); }
+  a.note:hover .note-date,
+  a.note:hover .note-body { translate: 0.5rem 0; }
+}
+
+.note-date {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.note-body { display: flex; flex-direction: column; gap: 0.15rem; }
+
+.note-title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.note-summary {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.note-arrow {
+  color: var(--accent);
+  transition: translate 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.note:hover .note-arrow { translate: 4px 0; }
+}
+
+.pill {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  padding: 0.18rem 0.55rem;
+}
+
+.note-draft .note-title { color: var(--ink-soft); }
+
+/* 11. Contact ------------------------------------------------------------ */
+
+.section-contact { padding-bottom: clamp(4rem, 9vw, 7rem); }
+
+.contact-lede {
+  max-width: 32rem;
+  margin-top: 1.2rem;
+  color: var(--ink-soft);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.contact-aside {
+  margin-top: 1.6rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.contact-link {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 0.1em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-link:hover { border-bottom-color: var(--accent); }
+}
+
+/* 12. Footer ------------------------------------------------------------- */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.75rem 2.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.footer-links { display: flex; gap: 1.25rem; }
+.footer-links a { color: var(--muted); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .footer-links a:hover { color: var(--accent-ink); }
+}
+
+/* 12b. Article page (notes/*.html) --------------------------------------- */
+
+.article {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5rem);
+}
+
+.back-link {
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back-link:hover { color: var(--accent-ink); }
+}
+
+.article-meta {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.article h1 {
+  font-size: clamp(2.1rem, 5.4vw, 3.4rem);
+  margin-top: 0.6rem;
+}
+
+.article-lede {
+  margin-top: 1.25rem;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose { margin-top: 2rem; }
+
+.prose > * + * { margin-top: 1.2rem; }
+
+.prose p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.prose h2 {
+  font-size: 1.6rem;
+  margin-top: 2.6rem;
+  margin-bottom: -0.2rem;
+}
+
+.prose a {
+  color: var(--accent-ink);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3rem;
+  color: var(--ink-soft);
+}
+
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.4rem; }
+
+.prose blockquote {
+  margin-block: 2rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--accent);
+}
+
+.prose blockquote p {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--ink);
+  font-style: italic;
+}
+
+.prose hr {
+  margin-block: 2.5rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--paper-2);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+}
+
+.article-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* 13. Small utilities ---------------------------------------------------- */
+
+/* Elements marked data-reveal fade up once when scrolled into view.
+   script.js adds .is-visible; CSS does the rest. The .js class is added by
+   the inline <head> script, so if JavaScript never runs, nothing is hidden. */
+.js [data-reveal] {
+  opacity: 0;
+  translate: 0 8px;
+  transition: opacity 300ms var(--ease-out), translate 300ms var(--ease-out);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 14. Responsive --------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .portrait { max-width: 18rem; }
+}
+
+@media (max-width: 640px) {
+  .work-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 620px) {
+  .brand-name { display: none; }
+  .site-header { padding-block: 0.5rem; }
+  /* One row that scrolls sideways if it runs out of room, instead of
+     breaking "Hire me" across two lines. Same pattern as the Hire me page. */
+  .site-nav {
+    flex: 1 1 auto;
+    gap: 0.9rem;
+    font-size: 0.8rem;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* A soft fade at the right edge says "there is more, swipe". The end
+       padding lets the last link scroll clear of the fade. */
+    padding-right: 1.25rem;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.25rem), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.25rem), transparent);
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { flex: none; white-space: nowrap; }
+  /* "Hire me" leads on phones, so the one link that matters most for work
+     is never the one scrolled out of view. */
+  .site-nav a.nav-hire { order: -1; }
+  .note {
+    position: relative;
+    display: block;
+    padding-right: 3.75rem;
+    padding-block: 1.25rem;
+  }
+  .note-date { display: block; margin-bottom: 0.3rem; }
+  .note-title { display: block; font-size: 1.15rem; }
+  .note-summary { display: block; margin-top: 0.25rem; }
+  .note-arrow,
+  .note .pill { position: absolute; top: 1.4rem; right: 0.5rem; }
+  .section-head { margin-bottom: 2rem; }
+}
+
+/* 15. Preferences -------------------------------------------------------- */
+
+/* Touch: 44px minimum target height; desktop nav stays compact. */
+@media (pointer: coarse) {
+  .site-nav a,
+  .footer-links a,
+  .back-link,
+  .button,
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .theme-toggle { width: 44px; height: 44px; }
+}
+
+/* Reduced motion means gentler, not zero: everything that moves stops
+   moving, while colour and opacity fades stay. */
+/* Reduce transparency (a phone/computer setting): the header becomes solid
+   and drops the blur, as Apple's guidelines ask. Ignored where unsupported. */
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .eyebrow,
+  .hero h1,
+  .hero .lede,
+  .hero .hero-actions {
+    animation-name: fade-in;
+    animation-duration: 200ms;
+    animation-delay: 0ms;
+  }
+  .js [data-reveal] { translate: none; }
+  .button:hover,
+  .button:active,
+  .theme-toggle:active,
+  a.note:hover .note-date,
+  a.note:hover .note-body,
+  a.note:hover .note-arrow {
+    translate: none;
+    transform: none;
+    rotate: none;
+    scale: none;
+  }
+}
+
+@media print {
+  .site-header, .progress, .skip-link, .theme-toggle { display: none; }
+  body { background: #fff; color: #000; }
+  .section { break-inside: avoid; }
+}

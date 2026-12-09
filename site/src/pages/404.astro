@@ -1,0 +1,58 @@
+---
+import ThemeScript from '../components/ThemeScript.astro';
+import Header from '../components/Header.astro';
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found: Jeremy Leo</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f1e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#28221e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8482b'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23f6f1e8' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+  <!-- Netlify shows this page for any address that doesn't exist, at that
+       address, so every link and file here starts with "/". -->
+  <link rel="stylesheet" href="/styles.css">
+  <ThemeScript />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <Header brandHref="/">
+      <a href="/#work">Work</a>
+      <a href="/#about">About</a>
+      <a href="/#notes">Notes</a>
+      <a href="/#contact">Contact</a>
+      <a class="nav-hire" href="/work-with-me/">Hire me</a>
+    </Header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="nf-title">
+      <p class="eyebrow">Error 404</p>
+      <h1 id="nf-title">This page <em>doesn’t exist</em>.</h1>
+      <p class="lede">
+        The link may be old, or the address may have a typo. Everything on this
+        site is a click away from the homepage.
+      </p>
+      <div class="hero-actions">
+        <a class="button" href="/">Go to the homepage</a>
+        <a class="button button-ghost" href="/#work">See the work</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year">2026</span> Jeremy Leo. Built by hand with HTML, CSS, and a little JavaScript, put together with Astro.</p>
+    <p class="footer-links">
+      <a href="https://www.linkedin.com/in/jeremy-leo-a4b276376/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+      <a href="/">Homepage</a>
+    </p>
+  </footer>
+
+  <script is:inline src="/script.js"></script>
+</body>
+</html>

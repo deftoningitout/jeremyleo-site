@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cedarline Tuition: concept site by Jeremy Leo</title>
+<meta name="description" content="Concept site for an invented math tuition centre in Bishan, Singapore, built by Jeremy Leo.">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Cedarline: a small math tuition centre in Bishan. The page looks like the thing parents
+   actually see from a tutor: an exercise-book page, ballpoint ink, red marking pen.
+   Light only (Jeremy, 8 Dec 2026). Contrast: see CONTRAST at the end of this <style>. */
+:root {
+  --paper: #fbfcfe;
+  --surface: #ffffff;
+  --ink: #1b2340;
+  --ink-soft: #4a5470;
+  --line: #dde3ee;
+  --rule: #c9d6ea;
+  --accent: #23398f;
+  --accent-soft: #eaeef9;
+  --on-accent: #ffffff;
+  --pen: #c62f28;
+  --pencil: #5d6270;
+  --chat: #e7f6dc;
+  --toast-bg: #1b2340;
+  --toast-ink: #ffffff;
+  --page: 70rem;
+  --gutter: 1.25rem;
+  --measure: 34rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --hand: "Segoe Print", "Bradley Hand", Noteworthy, "Chalkboard SE", "Comic Neue", cursive;
+  color-scheme: light;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font: 17px/1.6 var(--sans); color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; }
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.2rem); letter-spacing: -.015em; }
+h3 { font-size: 18px; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ===== Layout: one rail ===== */
+.wrap { max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+section { border-top: 1px solid var(--line); padding-block: 4rem; }
+.sub { color: var(--ink-soft); margin-top: .5rem; max-width: var(--measure); }
+.section-head { margin-bottom: 2rem; }
+.sample { font-size: 13px; color: var(--ink-soft); }
+
+/* ===== Ribbon and header ===== */
+.ribbon { background: var(--toast-bg); color: var(--toast-ink); font-size: 14px; line-height: 1.4; text-align: center; padding: .45rem 1rem; }
+.ribbon a { color: inherit; text-underline-offset: 3px; }
+.top { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: .5rem; font-weight: 750; font-size: 18px; color: var(--ink); text-decoration: none; margin-right: auto; }
+.brand svg { fill: var(--accent); }
+.nav { display: flex; gap: 1.25rem; font-size: 15px; }
+.nav a { color: var(--ink-soft); text-decoration: none; padding-block: .5rem; }
+
+/* ===== Buttons ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 1.3rem; border-radius: 10px; border: 1.5px solid transparent; font: 650 16px/1 var(--sans); text-decoration: none; cursor: pointer; touch-action: manipulation; transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, filter 140ms ease; }
+.btn:active { transform: scale(0.97); }
+.btn svg { flex: none; }
+.btn-main { background: var(--accent); color: var(--on-accent); }
+.btn-soft { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn-sm { min-height: 40px; font-size: 15px; padding: 0 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* ===== Hero: the marked worksheet ===== */
+.hero { border-top: 0; padding-block: 3rem 4rem; }
+.hero .wrap { display: grid; grid-template-columns: 1fr minmax(0, 30rem); gap: 3rem; align-items: center; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); letter-spacing: -.025em; line-height: 1.08; max-width: 17ch; }
+.lede { font-size: 19px; color: var(--ink-soft); margin: 1.1rem 0 1.6rem; max-width: var(--measure); }
+.where { margin-top: 1.25rem; font-size: 15px; color: var(--ink-soft); }
+.sheet { margin: 0; }
+.sheet .page { background: var(--surface); border-radius: 4px; box-shadow: 0 1px 2px rgb(27 35 64 / .08), 0 12px 32px rgb(27 35 64 / .12); transform: rotate(-1.5deg); }
+.sheet figcaption { margin-top: 1rem; }
+.ws-rule { stroke: var(--rule); stroke-width: 1; }
+.ws-margin { stroke: #f0b4b0; stroke-width: 1.2; }
+.ws-print { fill: var(--ink); font: 15px var(--sans); }
+.ws-meta { fill: var(--ink-soft); font: 12px var(--sans); }
+.ws-pencil { fill: var(--pencil); font: 19px var(--hand); }
+.ws-box { fill: none; stroke: var(--pencil); stroke-width: 1.6; }
+.ws-pen { fill: var(--pen); font: 18px var(--hand); }
+.ws-pen-line { fill: none; stroke: var(--pen); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ===== Classes and fees ===== */
+.fee { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-bottom: 1rem; }
+.fee .amt { font-weight: 750; font-size: 1.7rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.fee span { color: var(--ink-soft); font-size: 15px; }
+.promo { display: inline-block; background: #fff1a8; border-radius: 4px; padding: .3rem .6rem; font-size: 15px; font-weight: 600; margin-top: .9rem; }
+/* ===== Sliding switch. Idea from motion-primitives "animated-background"
+   (MIT, ibelick, github.com/ibelick/motion-primitives), rewritten as radio buttons and CSS.
+   Equal-width segments, so the highlight only ever moves with transform. ===== */
+.switch { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px; margin: 0 0 1.5rem; min-width: 0; }
+.switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.switch label { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 1.1rem; border-radius: 999px; font-weight: 650; font-size: 15px; white-space: nowrap; cursor: pointer; touch-action: manipulation; transition: color 140ms ease, transform 140ms var(--ease-out); }
+.switch label:active { transform: scale(0.97); }
+.switch input { position: absolute; opacity: 0; pointer-events: none; }
+.switch label:has(:checked) { color: var(--on-accent); }
+.switch label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.switch .hl { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / var(--n, 3)); border-radius: 999px; background: var(--accent); transition: transform 250ms var(--ease-out); }
+.switch:has(label:nth-of-type(2) :checked) .hl { transform: translateX(100%); }
+.switch:has(label:nth-of-type(3) :checked) .hl { transform: translateX(200%); }
+
+
+.slots { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); max-width: 44rem; }
+.slots li { display: grid; grid-template-columns: 4rem 10.5rem 1fr auto; gap: 1rem; align-items: baseline; padding: .95rem 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.slots .day { font-weight: 750; }
+.slots .time { color: var(--ink-soft); white-space: nowrap; }
+.seats { font-size: 14px; font-weight: 650; color: var(--accent); }
+.seats.full { color: var(--ink-soft); font-weight: 500; }
+.panel { display: none; }
+.classes:has(#lv-p:checked) .panel-p,
+.classes:has(#lv-l:checked) .panel-l,
+.classes:has(#lv-u:checked) .panel-u { display: block; }
+.fine { color: var(--ink-soft); font-size: 15px; margin-top: 1.25rem; max-width: 44rem; }
+.book { margin-top: 1.5rem; }
+
+/* ===== Tutor ===== */
+.tutor .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.photo { margin: 0; }
+.photo .frame { aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; position: relative; background: var(--accent-soft); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; color: transparent; } /* a blocked photo hides its alt text visually; screen readers still read it */
+.label { position: absolute; left: 1rem; bottom: 1rem; background: #fff; color: #1b1b1b; border-radius: 999px; padding: .4rem .85rem; font: 750 13px/1.2 var(--sans); letter-spacing: .04em; }
+.photo figcaption { font-size: 12px; color: var(--ink-soft); margin-top: .5rem; }
+.photo figcaption a { color: inherit; }
+.bio p { max-width: var(--measure); color: var(--ink-soft); margin-top: 1rem; }
+.bio p:first-of-type { margin-top: 1.25rem; }
+.signed { font: 22px var(--hand); color: var(--ink); margin-top: 1.25rem; }
+
+/* ===== Trial: a real sequence, so it gets times, not numbers ===== */
+.trial { list-style: none; margin: 0; padding: 0; max-width: 44rem; }
+.trial li { display: grid; grid-template-columns: 10rem 1fr; gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.trial .when { font-weight: 750; }
+.trial p { color: var(--ink-soft); }
+
+/* ===== Messages from parents (WhatsApp-style, samples) ===== */
+.chat { width: min(21rem, 80vw); flex: none; background: #efe9e1; border-radius: 12px; padding: 1rem; display: grid; gap: .5rem; align-content: start; scroll-snap-align: start; }
+/* Slow marquee, ported from magicui "marquee" (MIT, Magic UI, github.com/magicuidesign/magicui):
+   two copies slide left forever. Without JS, or with reduced motion, a row you scroll yourself. */
+#chats-title + .play { margin-top: 1rem; }
+.marquee { --gap: 1.25rem; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; padding-inline: var(--gutter); }
+.marquee::-webkit-scrollbar { display: none; }
+.marquee-track { display: flex; width: max-content; }
+.marquee-group { display: flex; gap: var(--gap); padding: 0 var(--gap) 0 0; margin: 0; list-style: none; }
+.marquee-group + .marquee-group { display: none; }
+.play { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .marquee { overflow: hidden; scroll-snap-type: none; padding-inline: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .js .marquee-group + .marquee-group { display: flex; }
+  .js .marquee-track { animation: marquee 80s linear infinite; }
+  .js .marquee.held .marquee-track, .js .marquee.paused .marquee-track { animation-play-state: paused; }
+  .js .play { display: inline-flex; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .js .marquee:hover .marquee-track { animation-play-state: paused; }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+.bubble { max-width: 85%; padding: .5rem .75rem .35rem; border-radius: 10px; font-size: 15px; line-height: 1.45; box-shadow: 0 1px 1px rgb(0 0 0 / .08); }
+.bubble.in { background: var(--surface); justify-self: start; border-top-left-radius: 2px; }
+.bubble.out { background: var(--chat); justify-self: end; border-top-right-radius: 2px; }
+.bubble b { display: block; font-size: 13px; color: var(--accent); }
+.bubble time { display: block; text-align: right; font-size: 11px; color: var(--ink-soft); margin-top: .15rem; }
+.sample-note { margin-top: 1.25rem; }
+
+/* ===== FAQ ===== */
+.faq { max-width: 44rem; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq details:first-child { border-top: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font-weight: 650; cursor: pointer; list-style: none; touch-action: manipulation; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font-weight: 400; font-size: 1.4rem; line-height: 1; transition: transform 200ms var(--ease-out); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+/* Open and close smoothly to the real height (DESIGN.md > Motion). */
+:root { interpolate-size: allow-keywords; }
+.faq details::details-content { height: 0; overflow: clip; }
+.faq details::details-content { transition: height 200ms var(--ease-out), content-visibility 200ms allow-discrete; } /* open-close */
+.faq details[open]::details-content { height: auto; }
+.faq details p { color: var(--ink-soft); padding-bottom: 1.1rem; max-width: var(--measure); }
+
+
+/* ===== Contact and footer ===== */
+.contact .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem; align-items: start; }
+.contact .lede { margin-bottom: 1.4rem; }
+.hours { list-style: none; margin: 0; padding: 0; }
+.hours li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.hours span { color: var(--ink-soft); }
+footer { padding-block: 2rem 2.5rem; font-size: 14px; color: var(--ink-soft); border-top: 1px solid var(--line); }
+footer p + p { margin-top: .3rem; }
+footer a { color: inherit; }
+
+/* ===== Toasts: stacked, swipe down to dismiss. Ported from sonner (MIT, Emil Kowalski,
+   github.com/emilkowalski/sonner): 3 visible, 14px peek, 5% smaller each, 4s life,
+   45px or 0.11px/ms flick dismisses. ===== */
+.toasts { position: fixed; left: 50%; bottom: 1.5rem; z-index: 30; width: min(24rem, calc(100% - 2rem)); transform: translateX(-50%); margin: 0; padding: 0; list-style: none; }
+.toast { position: absolute; left: 0; right: 0; bottom: 0; background: var(--toast-bg); color: var(--toast-ink); padding: .75rem 1rem; border-radius: 12px; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 24px rgb(0 0 0 / .2); z-index: calc(10 - var(--i, 0)); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; transform-origin: 50% 0; transform: translateY(calc(var(--i, 0) * -14px + var(--drag, 0px))) scale(calc(1 - var(--i, 0) * .05)); transition: transform 400ms ease, opacity 400ms ease; }
+.toast > span { display: block; transition: opacity 200ms ease; }
+.toast:not([data-front]) > span { opacity: 0; }
+.toast[data-hidden] { opacity: 0; pointer-events: none; }
+.toast[data-state="enter"] { transform: translateY(100%); opacity: 0; }
+.toast[data-state="leave"] { transform: translateY(calc(var(--drag, 0px) + 100%)); opacity: 0; pointer-events: none; }
+.toast.dragging { transition: none; cursor: grabbing; }
+
+
+/* ===== Hover (pointer devices only) ===== */
+@media (hover: hover) and (pointer: fine) {
+  .nav a { transition: color 140ms ease; }
+  .nav a:hover { color: var(--accent); }
+  .btn-main:hover { filter: brightness(1.15); }
+  .btn-soft:hover { border-color: var(--accent); }
+  .switch label:not(:has(:checked)):hover { color: var(--accent); }
+  .faq summary:hover { color: var(--accent); }
+}
+
+/* ===== Phones ===== */
+.dock { display: none; }
+@media (pointer: coarse) { .nav a { min-height: 44px; display: inline-flex; align-items: center; } .switch label { min-height: 44px; } }
+@media (max-width: 860px) {
+  .hero .wrap, .tutor .wrap, .contact .wrap { grid-template-columns: 1fr; }
+  .hero .wrap { gap: 2.5rem; }
+  .sheet { max-width: 30rem; }
+}
+@media (max-width: 760px) {
+  .top .wrap { flex-wrap: wrap; gap: 0; }
+  .nav { order: 3; width: 100%; overflow-x: auto; gap: 1.1rem; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; }
+  .hide-sm { display: none !important; }
+  .actions .btn { width: 100%; }
+  section { padding-block: 3rem; }
+  .hero { padding-top: 2rem; }
+  .switch { display: grid; }
+  .switch label { padding: 0 .5rem; }
+  .slots li { grid-template-columns: 3.5rem 1fr auto; gap: .2rem .75rem; }
+  .slots .class { grid-column: 2; grid-row: 2; }
+  .slots .seats { grid-row: 1 / 3; grid-column: 3; align-self: center; }
+  .trial li { grid-template-columns: 1fr; gap: .25rem; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .dock { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+  .toasts { bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .switch label:active { transform: none; }
+  .switch .hl { transition: none; }
+  .faq summary::after, .faq details::details-content { transition: none; }
+  .toast { transition: opacity 200ms ease; }
+  .toast[data-state="enter"], .toast[data-state="leave"] { transform: translateY(calc(var(--i, 0) * -14px)) scale(calc(1 - var(--i, 0) * .05)); }
+}
+/* CONTRAST (measured 8 Dec 2026): ink on paper 15.0, ink-soft 7.3, white on accent 10.2,
+   accent on paper 10.0, accent on chat-white 10.2, ink-soft on chat green 6.7.
+   Red pen on white 5.5, pencil 6.1: the worksheet stays readable too. */
+</style>
+</head>
+<body>
+<p class="ribbon">Concept site by Jeremy Leo. Cedarline Tuition is an invented business. <a href="https://jeremyleo.netlify.app/work-with-me/">Want one like this?</a></p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 5 18h7l-5 8h18l-5-8h7z"/><rect x="14" y="26" width="4" height="5" rx="1"/></svg>Cedarline Tuition</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#classes">Classes and fees</a>
+      <a href="#tutor">Ms Tan</a>
+      <a href="#trial">Free trial</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-main btn-sm hide-sm" href="#" data-demo="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp Ms Tan</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Math tuition in Bishan, for Primary 5 to Secondary 4.</h1>
+        <p class="lede">Six students a class. Every worksheet is marked and back within two days, with a note on what to fix, like the one on this page.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#" data-demo="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Book a free trial lesson</a>
+          <a class="btn btn-soft" href="#classes">See class times</a>
+        </div>
+        <p class="where">3 minutes' walk from Bishan MRT. Weekday evenings and Saturdays.</p>
+      </div>
+      <figure class="sheet">
+        <div class="page">
+          <svg viewBox="0 0 480 600" role="img" aria-label="Sample worksheet, a P6 problem sum. Ali had three quarters as many stickers as Ben; Ben gave Ali 18 and then they had the same number. The student wrote 1 unit equals 18, so Ben had 72. Ms Tan circled it in red: 18 only closes half the gap, so half a unit is 18, 1 unit is 36, and Ben had 144. Score 4 out of 5.">
+          <line class="ws-rule" x1="0" y1="170" x2="480" y2="170"/><line class="ws-rule" x1="0" y1="200" x2="480" y2="200"/><line class="ws-rule" x1="0" y1="230" x2="480" y2="230"/><line class="ws-rule" x1="0" y1="260" x2="480" y2="260"/><line class="ws-rule" x1="0" y1="290" x2="480" y2="290"/><line class="ws-rule" x1="0" y1="320" x2="480" y2="320"/><line class="ws-rule" x1="0" y1="350" x2="480" y2="350"/><line class="ws-rule" x1="0" y1="380" x2="480" y2="380"/><line class="ws-rule" x1="0" y1="410" x2="480" y2="410"/><line class="ws-rule" x1="0" y1="440" x2="480" y2="440"/><line class="ws-rule" x1="0" y1="470" x2="480" y2="470"/><line class="ws-rule" x1="0" y1="500" x2="480" y2="500"/><line class="ws-rule" x1="0" y1="530" x2="480" y2="530"/><line class="ws-rule" x1="0" y1="560" x2="480" y2="560"/><line class="ws-rule" x1="0" y1="590" x2="480" y2="590"/><line class="ws-margin" x1="48" y1="0" x2="48" y2="600"/>
+          <text class="ws-meta" x="60" y="34">P6 Math, worksheet 12</text>
+          <text class="ws-pencil" x="250" y="38" style="font-size:17px">Name: Jia Le</text>
+          <circle class="ws-pen-line" cx="428" cy="40" r="25"/><text class="ws-pen" x="428" y="47" text-anchor="middle">4/5</text>
+          <text class="ws-print" x="60" y="86">7. Ali had 3/4 as many stickers as Ben. Ben gave</text>
+          <text class="ws-print" x="60" y="106">Ali 18 stickers and then they had the same number.</text>
+          <text class="ws-print" x="60" y="126">How many stickers did Ben have at first?</text>
+          <text class="ws-pencil" x="64" y="193">Ali</text><rect class="ws-box" x="110" y="174" width="56" height="26"/><rect class="ws-box" x="166" y="174" width="56" height="26"/><rect class="ws-box" x="222" y="174" width="56" height="26"/>
+          <text class="ws-pencil" x="60" y="233">Ben</text><rect class="ws-box" x="110" y="214" width="56" height="26"/><rect class="ws-box" x="166" y="214" width="56" height="26"/><rect class="ws-box" x="222" y="214" width="56" height="26"/><rect class="ws-box" x="278" y="214" width="56" height="26"/>
+          <path class="ws-pen-line" d="M306 208v44" stroke-dasharray="4 4"/><path class="ws-pen-line" d="M318 228h28M318 228l8-6M318 228l8 6"/><text class="ws-pen" x="352" y="235">18</text>
+          <text class="ws-pencil" x="70" y="290">4u − 3u = 1u</text>
+          <text class="ws-pencil" x="70" y="320">1u = 18</text>
+          <text class="ws-pencil" x="70" y="350">Ben = 4 × 18 = 72</text>
+          <ellipse class="ws-pen-line" cx="104" cy="313" rx="46" ry="17" transform="rotate(-4 104 313)"/>
+          <path class="ws-pen-line" d="M200 354l40-20"/>
+          <text class="ws-pen" x="168" y="320">18 only closes HALF the gap!</text>
+          <text class="ws-pen" x="70" y="410">½u = 18, so 1u = 36</text>
+          <text class="ws-pen" x="70" y="440">Ben = 4 × 36 = 144</text><path class="ws-pen-line" d="M248 428l8 9 16-20"/>
+          <text class="ws-pen" x="70" y="500">Good model, Jia Le. Next time mark the 18</text>
+          <text class="ws-pen" x="70" y="530">on the model first, then work it out. Ms T</text>
+        </svg>
+        </div>
+        <figcaption class="sample">Sample: a P6 problem sum, marked by Ms Tan.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="classes" class="classes" aria-labelledby="classes-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="classes-title">Classes and fees</h2>
+        <p class="sub">Four lessons a month, 1.5 hours each. Worksheets and past-year papers included. No registration fee.</p>
+        <p class="promo" data-ends="2026-12-31T23:59:59+08:00">Sign up for 2027 by 31 Dec and January is S$40 off.</p>
+      </div>
+      <fieldset class="switch">
+        <legend>Level</legend>
+        <label><input type="radio" name="level" id="lv-p" checked>Primary</label>
+        <label><input type="radio" name="level" id="lv-l">Lower Sec</label>
+        <label><input type="radio" name="level" id="lv-u">Upper Sec</label>
+        <span class="hl" aria-hidden="true"></span>
+      </fieldset>
+      <div class="panel panel-p">
+        <p class="fee"><span class="amt">S$240</span><span>a month, P5 and P6. Taught by Mr Koh.</span></p>
+        <ul class="slots" aria-label="Primary classes">
+          <li><span class="day">Mon</span><span class="time">5pm to 6:30pm</span><span class="class">P5</span><span class="seats">2 seats left</span></li>
+          <li><span class="day">Wed</span><span class="time">5pm to 6:30pm</span><span class="class">P6</span><span class="seats">1 seat left</span></li>
+          <li><span class="day">Sat</span><span class="time">9am to 10:30am</span><span class="class">P6</span><span class="seats">3 seats left</span></li>
+          <li><span class="day">Sat</span><span class="time">11am to 12:30pm</span><span class="class">P5</span><span class="seats full">Full, ask for the waitlist</span></li>
+        </ul>
+      </div>
+      <div class="panel panel-l">
+        <p class="fee"><span class="amt">S$280</span><span>a month, Sec 1 and 2. Taught by Mr Koh.</span></p>
+        <ul class="slots" aria-label="Lower Secondary classes">
+          <li><span class="day">Mon</span><span class="time">7pm to 8:30pm</span><span class="class">Sec 1</span><span class="seats">2 seats left</span></li>
+          <li><span class="day">Fri</span><span class="time">5pm to 6:30pm</span><span class="class">Sec 2</span><span class="seats">4 seats left</span></li>
+          <li><span class="day">Sat</span><span class="time">11am to 12:30pm</span><span class="class">Sec 1</span><span class="seats">1 seat left</span></li>
+        </ul>
+      </div>
+      <div class="panel panel-u">
+        <p class="fee"><span class="amt">S$320</span><span>a month, E-Math and A-Math. Taught by Ms Tan.</span></p>
+        <ul class="slots" aria-label="Upper Secondary classes">
+          <li><span class="day">Wed</span><span class="time">7pm to 8:30pm</span><span class="class">A-Math</span><span class="seats">2 seats left</span></li>
+          <li><span class="day">Fri</span><span class="time">7pm to 8:30pm</span><span class="class">E-Math</span><span class="seats">3 seats left</span></li>
+          <li><span class="day">Sat</span><span class="time">2pm to 3:30pm</span><span class="class">A-Math</span><span class="seats full">Full, ask for the waitlist</span></li>
+          <li><span class="day">Sat</span><span class="time">4pm to 5:30pm</span><span class="class">E-Math</span><span class="seats">2 seats left</span></li>
+        </ul>
+      </div>
+      <p class="fine">Siblings pay S$20 less each a month. Missed a lesson? Join another class at the same level that week, free.</p>
+      <a class="btn btn-main book" href="#" data-demo="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Book a free trial in one of these</a>
+    </div>
+  </section>
+
+  <section id="tutor" class="tutor" aria-labelledby="tutor-title">
+    <div class="wrap">
+      <figure class="photo">
+        <div class="frame"><img src="https://images.unsplash.com/photo-1589206946274-929e4da3996b?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" alt="A teacher helping a student in a classroom" width="1200" height="800" loading="lazy"><span class="label">YOUR PICTURE HERE INSTEAD</span></div>
+        <figcaption><a href="https://unsplash.com/photos/teacher-and-student-in-classroom-6c86TCPmNRQ">Photo: Unsplash</a></figcaption>
+      </figure>
+      <div class="bio">
+        <h2 id="tutor-title">Hi, I'm Ms Tan.</h2>
+        <p>I taught math at a secondary school for nine years before starting Cedarline in 2021. I teach the Sec 3 and 4 classes myself, and Mr Daniel Koh, who taught with me, takes Primary and Sec 1 and 2.</p>
+        <p>We keep classes at six because that is how many worksheets we can mark properly by the next lesson. Your child gets the paper back with notes, and you can read them too.</p>
+        <p class="signed">Tan Hui Min</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="trial" aria-labelledby="trial-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="trial-title">How the free trial goes</h2>
+        <p class="sub">No fee and no forms. You decide after.</p>
+      </div>
+      <ol class="trial">
+        <li><span class="when">The first lesson</span><p>Your child joins a real class at their level. Bring the last test paper if you have it.</p></li>
+        <li><span class="when">That night</span><p>Ms Tan WhatsApps you what she saw, and the first thing she would work on.</p></li>
+        <li><span class="when">The week after</span><p>Want to continue? We keep the seat for you. If not, no hard feelings.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="chats-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="chats-title">Messages from parents</h2>
+        <button class="btn btn-soft btn-sm play" type="button">Pause messages</button>
+      </div>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <ul class="marquee-group">
+          <li class="chat" aria-label="Sample chat with Mrs Lim"><p class="bubble in"><b>Mrs Lim (Jia Le's mum)</b>Ms Tan, Jia Le just showed me his SA2 paper. 71! First time above 60 this year.<time>8:42 pm</time></p><p class="bubble out">He worked hard for it! Next term we start algebra early so he isn't caught off guard in Sec 1.<time>8:50 pm</time></p></li>
+          <li class="chat" aria-label="Sample chat with Mr Goh"><p class="bubble in"><b>Mr Goh (Rachel's dad)</b>Can Rachel move to the Wed class from next week? Her CCA moved to Saturday.<time>7:15 pm</time></p><p class="bubble out">Yes, Wed 7pm has a seat. See her then!<time>7:21 pm</time></p></li>
+          <li class="chat" aria-label="Sample chat with Ryan"><p class="bubble in"><b>Ryan (Sec 4)</b>Ms Tan can you check Q8 of the A-Math paper? I keep getting a negative answer.<time>10:03 pm</time></p><p class="bubble out">Send me a photo of your working. My guess is a sign error in line 2.<time>10:09 pm</time></p></li>
+          <li class="chat" aria-label="Sample chat with Mrs Rahman"><p class="bubble in"><b>Mrs Rahman (Aisyah's mum)</b>We're away on Wednesday. Can Aisyah join the Saturday P6 class this week only?<time>6:30 pm</time></p><p class="bubble out">Of course, Sat 9am. I'll let Mr Koh know.<time>6:44 pm</time></p></li>
+          <li class="chat" aria-label="Sample chat with Mrs Ong"><p class="bubble in"><b>Mrs Ong (Wei Ming's mum)</b>Thank you for the notes on Wei Ming's paper. First time he actually read the comments.<time>9:12 pm</time></p><p class="bubble out">Glad to hear! Tell him the second half of his paper was very neat.<time>9:20 pm</time></p></li>
+        </ul>
+        <ul class="marquee-group" aria-hidden="true">
+          <li class="chat"><p class="bubble in"><b>Mrs Lim (Jia Le's mum)</b>Ms Tan, Jia Le just showed me his SA2 paper. 71! First time above 60 this year.<time>8:42 pm</time></p><p class="bubble out">He worked hard for it! Next term we start algebra early so he isn't caught off guard in Sec 1.<time>8:50 pm</time></p></li>
+          <li class="chat"><p class="bubble in"><b>Mr Goh (Rachel's dad)</b>Can Rachel move to the Wed class from next week? Her CCA moved to Saturday.<time>7:15 pm</time></p><p class="bubble out">Yes, Wed 7pm has a seat. See her then!<time>7:21 pm</time></p></li>
+          <li class="chat"><p class="bubble in"><b>Ryan (Sec 4)</b>Ms Tan can you check Q8 of the A-Math paper? I keep getting a negative answer.<time>10:03 pm</time></p><p class="bubble out">Send me a photo of your working. My guess is a sign error in line 2.<time>10:09 pm</time></p></li>
+          <li class="chat"><p class="bubble in"><b>Mrs Rahman (Aisyah's mum)</b>We're away on Wednesday. Can Aisyah join the Saturday P6 class this week only?<time>6:30 pm</time></p><p class="bubble out">Of course, Sat 9am. I'll let Mr Koh know.<time>6:44 pm</time></p></li>
+          <li class="chat"><p class="bubble in"><b>Mrs Ong (Wei Ming's mum)</b>Thank you for the notes on Wei Ming's paper. First time he actually read the comments.<time>9:12 pm</time></p><p class="bubble out">Glad to hear! Tell him the second half of his paper was very neat.<time>9:20 pm</time></p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="sample sample-note">Sample messages written for this concept site. A real site would show real ones, with the parents' permission.</p>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="faq-title">Questions parents ask</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Do you follow the school syllabus?</summary><p>Yes, the current MOE syllabus for each level, with practice from past school exam papers.</p></details>
+        <details><summary>What if my child misses a lesson?</summary><p>They join another class at the same level that week, free. If no class fits, we send the worked examples from the lesson.</p></details>
+        <details><summary>Can we change to another slot later?</summary><p>Yes, whenever there is a seat. WhatsApp us and we move you over from the next lesson.</p></details>
+        <details><summary>How do I pay?</summary><p>PayNow or bank transfer at the start of each month. No registration fee and no deposit.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div>
+        <h2 id="contact-title">Book a trial lesson</h2>
+        <p class="lede">Tell us your child's level and last test score. Ms Tan replies with a class that fits, usually the same evening.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#" data-demo="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp Ms Tan</a>
+          <a class="btn btn-soft" href="#" data-demo="call">Call us</a>
+        </div>
+      </div>
+      <ul class="hours" aria-label="Opening hours">
+        <li>Monday to Friday <span>3pm to 9pm</span></li>
+        <li>Saturday <span>9am to 6pm</span></li>
+        <li>Sunday and public holidays <span>Closed</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Cedarline Tuition, Ms Tan and Mr Koh are invented. This is a concept site by <a href="https://jeremyleo.netlify.app/work-with-me/">Jeremy Leo</a>.</p>
+    <p>Photo from <a href="https://unsplash.com">Unsplash</a>.</p>
+  </div>
+</footer>
+
+<div class="dock" aria-label="Contact">
+  <a class="btn btn-main" href="#" data-demo="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+  <a class="btn btn-soft" href="#" data-demo="call">Call</a>
+</div>
+<ol class="toasts" id="toasts" aria-live="polite" aria-label="Notifications"></ol>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.8 11.8 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></symbol></svg>
+
+<script>
+var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Promotions hide themselves after their end date.
+document.querySelectorAll('[data-ends]').forEach(function (el) {
+  if (new Date() > new Date(el.dataset.ends)) el.remove();
+});
+
+// Rubber band past an edge (DESIGN.md > Motion).
+function rubber(o, d) { return o * d * 0.55 / (d + 0.55 * Math.abs(o)); }
+// Critically damped spring from x0 back to 0, starting at the release velocity v0 (px/s).
+function spring(x0, v0, set, done) {
+  if (reduce.matches) { set(0); return done(); }
+  var w = 2 * Math.PI / 0.35, t0 = performance.now();
+  requestAnimationFrame(function step(now) {
+    var t = (now - t0) / 1000, x = (x0 + (v0 + w * x0) * t) * Math.exp(-w * t);
+    if (t > 0.05 && Math.abs(x) < 0.3) { set(0); return done(); }
+    set(x); requestAnimationFrame(step);
+  });
+}
+
+// Toasts (ported from sonner, see the CSS note).
+var stack = document.getElementById('toasts'), hovering = false;
+function live() { return [].filter.call(stack.children, function (t) { return t.dataset.state !== 'leave'; }); }
+function restack() {
+  live().forEach(function (t, i) { t.style.setProperty('--i', i); t.toggleAttribute('data-front', i === 0); t.toggleAttribute('data-hidden', i > 2); });
+}
+function run(t) { if (hovering || t.paused === false) return; t.paused = false; t.started = Date.now(); t.timer = setTimeout(function () { dismiss(t); }, t.left); }
+function hold(t) { if (t.paused) return; t.paused = true; clearTimeout(t.timer); t.left -= Date.now() - t.started; }
+function dismiss(t) {
+  if (t.dataset.state === 'leave') return;
+  clearTimeout(t.timer); t.dataset.state = 'leave'; restack();
+  setTimeout(function () { t.remove(); }, 400);
+}
+function toast(text) {
+  var t = document.createElement('li');
+  t.className = 'toast'; t.dataset.state = 'enter'; t.left = 4000; t.paused = true;
+  t.appendChild(document.createElement('span')).textContent = text;
+  stack.prepend(t); restack();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { delete t.dataset.state; }); });
+  run(t);
+}
+stack.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; hovering = true; live().forEach(hold); });
+stack.addEventListener('pointerleave', function () { hovering = false; live().forEach(run); });
+stack.addEventListener('pointerdown', function (e) {
+  var t = e.target.closest('.toast');
+  if (!t || !t.hasAttribute('data-front') || t.classList.contains('dragging')) return; // one finger at a time
+  t.setPointerCapture(e.pointerId); t.classList.add('dragging'); hold(t);
+  var y0 = e.clientY, h = t.offsetHeight, dy = 0, samples = [[e.timeStamp, 0]];
+  function move(ev) {
+    var raw = ev.clientY - y0;
+    dy = raw > 0 ? raw : rubber(raw, h); // down follows the finger, up resists
+    t.style.setProperty('--drag', dy + 'px');
+    samples.push([ev.timeStamp, dy]); if (samples.length > 5) samples.shift();
+  }
+  function up() {
+    t.removeEventListener('pointermove', move); t.removeEventListener('pointerup', up); t.removeEventListener('pointercancel', up);
+    var a = samples[0], b = samples[samples.length - 1], v = (b[1] - a[1]) / Math.max(1, b[0] - a[0]);
+    if (dy >= 45 || (dy > 0 && v > 0.11)) { t.classList.remove('dragging'); return dismiss(t); }
+    spring(dy, v * 1000, function (x) { t.style.setProperty('--drag', x + 'px'); }, function () { t.classList.remove('dragging'); run(t); });
+  }
+  t.addEventListener('pointermove', move); t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+});
+
+// Demo buttons explain instead of contacting anyone.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('[data-demo]');
+  if (!a) return;
+  e.preventDefault();
+  toast('Demo only: on a real site this opens ' + (a.dataset.demo === 'call' ? 'the phone dialler' : 'WhatsApp') + ' to the business.');
+});
+
+// Messages marquee: pause while held (touch) or with the button.
+var marquee = document.querySelector('.marquee'), play = document.querySelector('.play');
+marquee.addEventListener('pointerdown', function () { marquee.classList.add('held'); });
+['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { marquee.addEventListener(n, function () { marquee.classList.remove('held'); }); });
+play.addEventListener('click', function () {
+  play.textContent = marquee.classList.toggle('paused') ? 'Play messages' : 'Pause messages';
+});
+
+</script>
+</body>
+</html>
