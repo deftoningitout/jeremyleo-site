@@ -38,3 +38,6 @@ preview/
 
 # Local safety copies made before big changes
 backup-before-*/
+
+# Copied in at build time by site/prebuild.mjs; the files live in demos/
+site/public/demos/

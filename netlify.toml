@@ -1,0 +1,10 @@
+# Netlify builds the site from GitHub on every push to main (since 11 Dec 2026).
+# site/prebuild.mjs runs the same safety checks as site/build-and-zip.sh first: if it finds
+# a phone number or a layout animation, the build fails and the live site is not touched.
+[build]
+  base = "site"
+  command = "node prebuild.mjs && npx astro build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

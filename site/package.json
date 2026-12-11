@@ -12,5 +12,8 @@
     "astro": "7.4.14",
     "react": "19.3.1",
     "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "6.5.438"
   }
 }
