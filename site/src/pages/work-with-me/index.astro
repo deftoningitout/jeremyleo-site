@@ -1,4 +1,5 @@
 ---
+import Fonts from '../../components/Fonts.astro';
 import ThemeScript from '../../components/ThemeScript.astro';
 import Header from '../../components/Header.astro';
 ---
@@ -10,8 +11,8 @@ import Header from '../../components/Header.astro';
   <title>Jeremy Leo: small websites, built by hand</title>
   <meta name="description" content="I build small websites by hand: one-page sites, small multi-page sites, and fixes. Fixed price agreed before any work starts.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e8">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#28221e">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f6f6">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141416">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jeremy Leo: small websites, built by hand">
   <meta property="og:description" content="One-page sites, small multi-page sites, and fixes. Fixed price agreed before any work starts.">
@@ -24,6 +25,7 @@ import Header from '../../components/Header.astro';
   <meta property="og:image:alt" content="Jeremy Leo: I study electrical engineering and build websites for fun.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8482b'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23f6f1e8' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+  <Fonts />
   <link rel="stylesheet" href="styles.css">
 
   <!-- Runs before the page paints, so a saved light/dark choice (shared with the

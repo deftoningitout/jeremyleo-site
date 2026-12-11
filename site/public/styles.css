@@ -12,43 +12,53 @@
 /* Every colour and font lives here. Change these and the whole site changes. */
 
 :root {
-  --paper: #f6f1e8;
-  --paper-2: #efe7d9;
-  --ink: #241d17;
-  --ink-soft: #5e4128;
-  --muted: #6b5f52;
-  --line: #ddd1bf;
-  --accent: #b8482b;
-  --accent-ink: #473530;
-  --accent-soft: rgba(184, 72, 43, 0.1);
-  --shadow: 0 1px 2px rgba(23, 19, 16, 0.05), 0 12px 32px -16px rgba(23, 19, 16, 0.25);
+  --paper: #f6f6f6;
+  --paper-2: #ffffff;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --muted: #6b6b6b;
+  --faint: #8a8a8a; /* large text only: 3.2:1 */
+  --line: #e2e2e2;
+  --accent: #b8400c;
+  --accent-ink: #8f320a;
+  --accent-soft: rgba(184, 64, 12, 0.08);
+  --led: #e5321b;
+  --glow: 0.35;
+  --ok: #1f7a3d;
+  --danger: #b42318;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 48px -28px rgba(0, 0, 0, 0.22);
 
-  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --display: "Inter Tight", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --measure: 34rem;
-  --page: 68rem;
+  --page: 70rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
-  --radius: 3px;
+  --radius: 8px;
+  --radius-lg: 28px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --dur: 200ms;
 }
 
-/* Dark: "Cocoa", the same palette as the Hire me page (picked 30 Nov 2026
-   over the old near-black #12100e). Contrast on --paper: ink 13.5,
-   ink-soft 10.3, muted 6.4, accent-ink 9.2; button text on --accent 4.8. */
+/* Dark: the same calm look at night (Draft A, 11 Dec 2026). Contrast on
+   --paper: ink 15.7, ink-soft 10.6, muted 6.6, accent 7.9 (light: 16.1, 8.2, 4.9, 5.1). */
 [data-theme="dark"] {
-  --paper: #28221e;
-  --paper-2: #322b26;
-  --ink: #f5ede2;
-  --ink-soft: #dad0c2;
-  --muted: #b0a393;
-  --line: #463c35;
-  --accent: #e06d3a;
-  --accent-ink: #f6b89c;
-  --accent-soft: rgba(224, 109, 58, 0.16);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.8);
+  --paper: #141416;
+  --paper-2: #1d1d20;
+  --ink: #ededed;
+  --ink-soft: #c4c4c9;
+  --muted: #9a9aa0;
+  --faint: #7c7c83;
+  --line: #2c2c31;
+  --accent: #ff8a4c;
+  --accent-ink: #ffb38a;
+  --accent-soft: rgba(255, 138, 76, 0.12);
+  --led: #ff5a3c;
+  --glow: 0.6; /* the LED looks brighter in the dark */
+  --ok: #5fd08a;
+  --danger: #ff7a6b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 24px 48px -28px rgba(0, 0, 0, 0.9);
 }
 
 /* 2. Reset --------------------------------------------------------------- */
@@ -117,15 +127,15 @@ a:not(.button):active {
 /* 3. Base type ----------------------------------------------------------- */
 
 h1, h2, h3 {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display);
+  font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.05;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 7.2vw, 4.9rem);
+  font-size: clamp(2.4rem, 4.6vw, 3.5rem);
   letter-spacing: -0.03em;
 }
 
@@ -135,7 +145,7 @@ h1 em {
 }
 
 h2 {
-  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  font-size: clamp(1.9rem, 3.6vw, 2.625rem);
 }
 
 p { text-wrap: pretty; }
@@ -247,7 +257,7 @@ main,
   background: var(--ink);
   color: var(--paper);
   border-radius: var(--radius);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 0.8rem;
   letter-spacing: 0.02em;
 }
@@ -273,9 +283,16 @@ main,
 
 /* The one nav item that leaves this site. */
 .site-nav a.nav-hire {
-  color: var(--accent-ink);
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
   font-weight: 500;
+  transition: transform 140ms var(--ease-out);
 }
+
+.site-nav a.nav-hire:active { transform: scale(0.97); }
 
 .site-nav a.is-active {
   color: var(--ink);
@@ -287,6 +304,7 @@ main,
     color: var(--ink);
     border-bottom-color: var(--accent);
   }
+  .site-nav a.nav-hire:hover { color: var(--paper); background: var(--accent); }
 }
 
 .theme-toggle {
@@ -319,45 +337,46 @@ main,
 [data-theme="light"] .icon-sun { display: none; }
 
 /* 6. Hero ---------------------------------------------------------------- */
+/* Homepage: intro on the left, the circuit on the right (Draft A, Dec 2026).
+   Other pages (404) use .hero alone, as one column. */
 
 .hero {
-  padding-block: clamp(3.5rem, 9vw, 7rem) clamp(3rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 8vw, 7rem) clamp(3.5rem, 8vw, 7rem);
+}
+
+.hero:not(.hero-split) > * + * { margin-top: 1.5rem; }
+
+.hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 1.6rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--ink);
 }
 
-.status-dot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: #3f8f5f;
-  box-shadow: 0 0 0 3px rgba(63, 143, 95, 0.18);
-}
-
-.hero h1 { max-width: 18ch; }
+.hero h1 .soft { color: var(--faint); }
 
 .lede {
-  max-width: 38rem;
-  margin-top: 1.9rem;
-  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  max-width: 30rem;
+  font-size: 1.0625rem;
   color: var(--ink-soft);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2.4rem;
+  gap: 0.625rem;
 }
 
 .button {
@@ -365,49 +384,50 @@ main,
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem 1.4rem;
+  min-height: 2.875rem;
+  padding: 0.7rem 1.4rem;
   background: var(--ink);
   color: var(--paper);
   border: 1px solid var(--ink);
-  border-radius: var(--radius);
-  font-size: 0.9rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
+  cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.2s ease, color 0.2s ease, translate 200ms var(--ease-out),
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
               transform 140ms var(--ease-out);
 }
 
-/* Press feedback: a 3% dip, same as .button on the services page. */
+/* Press feedback: a 3% dip, on every button (DESIGN.md > Motion). */
 .button:active { transform: scale(0.97); }
 
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
     background: var(--accent);
     border-color: var(--accent);
-    color: var(--paper); /* 4.7:1 light, 4.8:1 dark; #fff was 3.3:1 on Cocoa */
-    translate: 0 -2px;
+    color: var(--paper);
   }
 }
 
 .button-ghost {
-  background: transparent;
+  background: var(--paper-2);
   color: var(--ink);
   border-color: var(--line);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .button-ghost:hover {
-    background: var(--accent-soft);
-    color: var(--accent-ink);
-    border-color: var(--accent);
+    background: var(--paper-2);
+    color: var(--ink);
+    border-color: var(--ink);
   }
 }
 
-.button-small { padding: 0.6rem 1rem; font-size: 0.82rem; }
+.button-small { min-height: 2.5rem; padding: 0.5rem 1rem; font-size: 0.85rem; }
 
 /* Hero entrance: one short rise, staggered, so the page arrives instead of
-   appearing. Reduced motion turns it into a jump cut. */
+   appearing. Reduced motion turns it into a fade. */
 @keyframes rise {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
@@ -416,24 +436,130 @@ main,
 .hero .eyebrow,
 .hero h1,
 .hero .lede,
-.hero .hero-actions {
+.hero .hero-actions,
+.hero .circuit {
   animation: rise 500ms var(--ease-out) both;
 }
 
 .hero h1 { animation-delay: 70ms; }
 .hero .lede { animation-delay: 160ms; }
 .hero .hero-actions { animation-delay: 250ms; }
+.hero .circuit { animation-delay: 320ms; }
+
+/* The circuit: a 9 V battery, a switch, a resistor and a red LED.
+   script.js (block 7) sets --level from 0 to 1; without JS it stays at
+   the 470 ohm values written in the page. */
+.circuit {
+  --level: 0.74;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--paper-2);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.circuit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+.circuit-title { font-weight: 600; font-size: 0.95rem; }
+.circuit-meta { font-size: 0.8125rem; color: var(--muted); }
+
+.circuit-svg { width: 100%; height: auto; }
+
+.circuit-svg .wire {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit-svg .node { fill: currentColor; }
+.circuit-svg text { font-family: var(--sans); font-size: 13px; fill: currentColor; }
+.circuit-svg .c-sw { fill: var(--muted); }
+
+.c-glow {
+  fill: var(--led);
+  opacity: calc(var(--level) * var(--glow));
+  transition: opacity 140ms ease;
+}
+
+.c-led {
+  fill: var(--led);
+  opacity: calc(0.15 + var(--level) * 0.85);
+  transition: opacity 140ms ease;
+}
+
+.c-burnt { stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.c-burnt[hidden] { display: none; }
+
+/* The controls only work with JavaScript, so they only show with it. */
+.circuit-controls {
+  display: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.js .circuit-controls { display: grid; }
+
+.circuit-controls label { font-size: 0.875rem; color: var(--ink-soft); }
+.circuit-controls strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.circuit-controls input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.circuit-readout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.circuit-readout dt { font-size: 0.75rem; color: var(--muted); }
+
+.circuit-readout dd {
+  font-size: 1.375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.circuit-readout .c-status { font-size: 0.95rem; padding-top: 0.35rem; }
+.c-status.is-ok { color: var(--ok); }
+.c-status.is-hot { color: var(--accent); }
+.c-status.is-burnt { color: var(--danger); }
+.c-status.is-off { color: var(--muted); }
+
+.circuit figcaption { font-size: 0.8125rem; color: var(--muted); }
 
 /* 7. Section headings ---------------------------------------------------- */
 
 .section-head {
-  margin-bottom: 2.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .section-note {
-  margin-top: 0.55rem;
   color: var(--muted);
-  font-size: 0.95rem;
   max-width: 32rem;
 }
 
@@ -452,69 +578,99 @@ main,
   .text-link:hover { border-bottom-color: var(--accent); }
 }
 
-/* 8. Work grid ----------------------------------------------------------- */
+/* 8. Work ---------------------------------------------------------------- */
 
-.work-list {
-  border-top: 1px solid var(--line);
+/* Screenshots of the published demos, above the list. */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
 }
+
+.shot-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 140ms var(--ease-out);
+}
+
+.shot-link:active { transform: scale(0.97); }
+
+.shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 506;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper-2);
+}
+
+.shot-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.shot-meta { font-size: 0.875rem; font-weight: 400; color: var(--muted); }
+
+@media (hover: hover) and (pointer: fine) {
+  .shot-link:hover .shot-caption { color: var(--accent-ink); }
+}
+
+.work-list { border-top: 1px solid var(--line); }
 
 .work-row {
   display: grid;
   grid-template-columns: 3rem minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 1rem 1.5rem;
-  padding-block: 1.7rem;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.6rem;
   border-bottom: 1px solid var(--line);
-  transition: background-color var(--dur) ease;
 }
 
 .work-index {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  color: var(--accent);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.work-main { max-width: 34rem; }
+.work-main { max-width: 36rem; }
 
 .work-title {
-  font-size: 1.45rem;
+  font-size: 1.375rem;
   letter-spacing: -0.01em;
-  transition: color var(--dur) ease;
 }
 
 .work-desc {
-  margin-top: 0.5rem;
-  font-size: 0.925rem;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
   color: var(--ink-soft);
   line-height: 1.6;
 }
 
+/* Tags read as one quiet line: "Roblox · Luau · 2026". */
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
   justify-self: end;
-}
-
-.tags li {
-  font-family: var(--mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.04em;
+  font-size: 0.8125rem;
   color: var(--muted);
-  border: 1px solid var(--line);
-  padding: 0.16rem 0.45rem;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .work-row:hover { background: var(--paper-2); }
-  .work-row:hover .work-title { color: var(--accent-ink); }
-}
+.tags li { white-space: nowrap; }
+.tags li + li::before { content: "\00b7"; margin-inline: 0.4em; }
 
 @media (max-width: 760px) {
   .work-row {
-    grid-template-columns: 2.25rem minmax(0, 1fr);
-    gap: 0.5rem 0.9rem;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.4rem 0.75rem;
   }
 
   .tags {
@@ -528,27 +684,23 @@ main,
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: clamp(2rem, 5vw, 4.5rem);
   align-items: start;
 }
 
 .portrait {
-  position: relative;
-  border-radius: var(--radius);
+  max-width: 24rem;
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--accent);
-  box-shadow: var(--shadow);
-  aspect-ratio: 5 / 6;
 }
 
 .portrait img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
 }
 
-.about-copy h2 { margin-bottom: 1.5rem; }
+.about-copy h2 { margin-bottom: 1.25rem; }
 
 .about-copy p {
   max-width: var(--measure);
@@ -559,38 +711,44 @@ main,
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 2rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
+  gap: 1.1rem 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.facts > div {
   border-top: 1px solid var(--line);
+  padding-top: 0.6rem;
 }
 
 .facts dt {
-  font-family: var(--mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--muted);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.15rem;
 }
 
-.facts dd { font-size: 0.9rem; }
+.facts dd { font-size: 0.95rem; }
 
 /* 10. Notes -------------------------------------------------------------- */
 
-.notes-list { border-top: 1px solid var(--line); }
-
-.notes-list > li { border-bottom: 1px solid var(--line); }
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
 
 .note {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 1rem;
-  padding: 1.35rem 0.4rem;
+  padding: 1.35rem 1.6rem;
+  background: var(--paper-2);
+  border-radius: 20px;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: transform 140ms var(--ease-out);
 }
+
+a.note:active { transform: scale(0.97); }
 
 /* The text slides on hover with translate, not padding: padding would
    re-lay-out the row on every frame. */
@@ -600,29 +758,27 @@ main,
 }
 
 @media (hover: hover) and (pointer: fine) {
-  a.note:hover { background: var(--paper-2); }
   a.note:hover .note-date,
   a.note:hover .note-body { translate: 0.5rem 0; }
 }
 
 .note-date {
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--muted);
-  letter-spacing: 0.03em;
 }
 
 .note-body { display: flex; flex-direction: column; gap: 0.15rem; }
 
 .note-title {
-  font-family: var(--serif);
-  font-size: 1.25rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.125rem;
   letter-spacing: -0.01em;
 }
 
 .note-summary {
-  font-size: 0.875rem;
-  color: var(--muted);
+  font-size: 0.95rem;
+  color: var(--ink-soft);
 }
 
 .note-arrow {
@@ -635,54 +791,42 @@ main,
 }
 
 .pill {
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
   color: var(--muted);
   border: 1px solid var(--line);
   border-radius: 2rem;
-  padding: 0.18rem 0.55rem;
+  padding: 0.15rem 0.55rem;
 }
 
 .note-draft .note-title { color: var(--ink-soft); }
 
 /* 11. Contact ------------------------------------------------------------ */
 
-.section-contact { padding-bottom: clamp(4rem, 9vw, 7rem); }
+.section-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+
+.section-contact h2 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  letter-spacing: -0.03em;
+}
 
 .contact-lede {
-  max-width: 32rem;
-  margin-top: 1.2rem;
+  max-width: 34rem;
   color: var(--ink-soft);
 }
 
 .contact-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.5rem;
-  margin-top: 2rem;
+  gap: 0.625rem;
 }
 
-.contact-aside {
-  margin-top: 1.6rem;
-  font-size: 0.95rem;
-  color: var(--muted);
-}
+.contact-aside { color: var(--muted); }
 
-.contact-link {
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 4vw, 2.4rem);
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  border-bottom: 2px solid var(--line);
-  padding-bottom: 0.1em;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .contact-link:hover { border-bottom-color: var(--accent); }
-}
 
 /* 12. Footer ------------------------------------------------------------- */
 
@@ -781,7 +925,7 @@ main,
 }
 
 .prose blockquote p {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.3rem;
   line-height: 1.5;
   color: var(--ink);
@@ -846,7 +990,9 @@ main,
 /* 14. Responsive --------------------------------------------------------- */
 
 @media (max-width: 760px) {
-  .about-grid { grid-template-columns: 1fr; }
+  .hero-split,
+  .about-grid,
+  .shots { grid-template-columns: minmax(0, 1fr); }
   .portrait { max-width: 18rem; }
 }
 
@@ -928,14 +1074,17 @@ main,
   .hero .eyebrow,
   .hero h1,
   .hero .lede,
-  .hero .hero-actions {
+  .hero .hero-actions,
+  .hero .circuit {
     animation-name: fade-in;
     animation-duration: 200ms;
     animation-delay: 0ms;
   }
   .js [data-reveal] { translate: none; }
-  .button:hover,
   .button:active,
+  .shot-link:active,
+  a.note:active,
+  .site-nav a.nav-hire:active,
   .theme-toggle:active,
   a.note:hover .note-date,
   a.note:hover .note-body,

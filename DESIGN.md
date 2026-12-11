@@ -2,9 +2,33 @@
 
 Design rules for this project. Read this before building or changing any UI.
 
-Three surfaces live here: the **portfolio** at the repo root, the **shop demo** in
-`shop-demo/`, and **demo sites for invented businesses** in `demos/` (sales samples for
-cold-email leads). They share the rules below and keep separate palettes.
+Three surfaces live here: the **portfolio** in `site/` (the homepage, the Hire me page at
+`/work-with-me/`, notes and 404), the **shop demo** in `shop-demo/`, and **demo sites for
+invented businesses** in `demos/` (sales samples for cold-email leads). They share the rules
+below and keep separate palettes.
+
+---
+
+## The look (final design, 11 Dec 2026)
+
+The portfolio and the Hire me page use **"Draft A"**, picked by the owner on 11 Dec 2026 from
+two drafts on the design canvas (https://claude.ai/artifact/13oCqZ12VFSjcH2zbMKSBN): a calm,
+airy page in the spirit of gabrielbeaugonin.com, plus one playful object in the spirit of
+grafik.co.nz's playground. The owner called it his final design. It replaced the cream,
+serif and terracotta look.
+<!-- 2026-12-11: "OUUUUU I LOVE THE DESIGN ON A" / "No, i think this will be my final design" -->
+
+- **Ground and ink:** off-white `#f6f6f6` page, white `#ffffff` cards, ink `#1a1a1a`. Dark:
+  `#141416` page, `#1d1d20` cards, ink `#ededed`. Values and contrast are under Color.
+- **Type:** Inter for text, Inter Tight (weight 500) for headings. Headlines are short and
+  split in two tones: the first half in ink, the second in `--faint` grey ("I study electrical
+  engineering *and build websites for fun.*", "Small websites, *built by hand.*").
+- **Buttons are pills** (`border-radius: 999px`): solid ink for the main action, white with a
+  hairline border for the second. "Hire me" in the header is a small dark pill.
+- **Corners:** 8px for small things, 16px for screenshots, 20px for cards, 28px for the hero
+  circuit and the About picture.
+- **The hero object is a working circuit** (9 V battery, switch, resistor, red LED). See
+  "The circuit" below. It is the one playful thing on the page; nothing else competes with it.
 
 Rules marked *(skill)* come from the installed design skills at the owner's request. Rules
 marked *(inferred)* are my explanation of a correction the owner made without giving a
@@ -25,38 +49,54 @@ reason: confirm or replace them.
   the full rail width. A 1,000px line of text is not a layout, and a 544px table row is not
   a table.
 - **Sections are separated by a single hairline** (`border-top: 1px solid var(--line)`), not
-  by cards, shadows or background bands.
+  by shadows or background bands. White cards are only for things you can use or click: the
+  circuit, the Notes entry, the three price columns on Hire me. The screenshots sit in a
+  three-column grid with no card around them.
 
 ## Typography
 
-- **System font stacks only.** No webfonts, no `@import`, no Google Fonts: it is the reason
-  the pages load instantly and work offline. Display serif is a system stack
-  (`Iowan Old Style`, `Palatino`, Georgia); body is the system sans.
+- **Inter and Inter Tight from Google Fonts, with the system sans as fallback.** One
+  `<link>` in `site/src/components/Fonts.astro`, included in every page's head before the
+  stylesheet. `--display` is the heading stack, `--sans` the text stack. If Google Fonts is
+  blocked the page still reads fine in the system font. Demo sites keep their own type.
+  Supersedes "system font stacks only" (owner picked Draft A, 11 Dec 2026).
 - **Item titles clamp to two lines** (`-webkit-line-clamp: 2`). Why: a four-line title pushes
   the price and the action out of view on a phone.
   <!-- 2026-11-23: "Clamp" -->
 - **Prices use `font-variant-numeric: tabular-nums`** so figures line up column to column.
-- **Prices on the Hire me page use the heading serif.** Do not suggest other price fonts.
+- **Prices on the Hire me page use the heading face** (`--display`, now Inter Tight; it was
+  the serif until the 11 Dec redesign). Do not suggest other price fonts.
   Why: the owner looked at alternatives and settled it.
   <!-- 2026-11-30: "i mean serif is honestly fine" -->
-- Body 17px, line-height 1.6, headings 1.1. Display tops out under 6rem.
+- Body 17px, line-height 1.6, headings 1.05 to 1.1. The homepage h1 tops out at 3.5rem,
+  section headings at 2.6rem.
+- **No monospace or all-caps labels** on the portfolio or Hire me page. Small labels (dates,
+  step numbers, "Email", "Current") are the sans at about 13px in `--muted`.
 
 ## Color
 
 - **One accent per page, locked.** No second accent for a status badge, a hover, or a
-  section. Everything else is the neutral ramp.
+  section. Everything else is the neutral ramp. Exceptions, each with one job: the circuit's
+  LED red (`--led`) and its status words (`--ok` green, `--accent` for "Too hot", `--danger`
+  for "Burnt out"), and the green "Taking small jobs" dot on Hire me (`--open`).
 - **Tokens only.** Every colour is a `--token` in `:root`. On the portfolio and Hire me page,
   the dark values go in `@media (prefers-color-scheme: dark)`. Demo sites are light only (see
   Demo sites). No hex in a component rule.
 - **Contrast is measured, not eyeballed.** Body text ≥ 4.5:1, large text ≥ 3:1, in both
   modes. Record the numbers when you change a palette.
-- Palettes in use: portfolio terracotta on warm paper; shop demo brick on cool paper with
-  olive ink.
-- **Dark mode is "Cocoa" on the portfolio and the Hire me page** (`--paper: #28221e`),
-  picked 30 Nov 2026 because the old near-black (`#12100e`) felt too dark. Contrast on
-  paper: ink 13.5, ink-soft 10.3, muted 6.4, accent-ink 9.2, button text on accent 4.8.
-  Text on an accent background uses `var(--paper)`, never `#fff` (white is 3.3:1 on Cocoa's
-  accent). The shop demo keeps its own palette.
+- Palettes in use: portfolio and Hire me, burnt orange (`--accent: #b8400c`, dark
+  `#ff8a4c`) on off-white; shop demo brick on cool paper with olive ink.
+- **Light and dark on the portfolio and Hire me page** (11 Dec 2026, replaced "Cocoa"):
+  light `--paper #f6f6f6`, `--paper-2 #ffffff`, `--ink #1a1a1a`, `--ink-soft #4a4a4a`,
+  `--muted #6b6b6b`, `--faint #8a8a8a`, `--line #e2e2e2`; dark `--paper #141416`, `--paper-2
+  #1d1d20`, `--ink #ededed`, `--ink-soft #c4c4c9`, `--muted #9a9aa0`, `--faint #7c7c83`,
+  `--line #2c2c31`. Contrast on light paper: ink 16.1, ink-soft 8.2, muted 4.9, accent 5.1;
+  on dark paper: ink 15.7, ink-soft 10.6, muted 6.6, accent 7.9. `--faint` is for large text
+  only (3.2:1 light, 4.4:1 dark). Measured 11 Dec 2026. Text on an accent background uses `var(--paper)`.
+- **The first theme follows the device's setting; the sun/moon button overrides it** and
+  the choice is saved (`localStorage` key `theme`, shared by both pages).
+  Why: the owner wanted visitors not to have to pick, but able to change it.
+  <!-- 2026-12-11: "system preference so they dont have to pick, and if they wanna change they can sort of deal" -->
 
 ## Copy
 
@@ -139,6 +179,19 @@ movement goes) unless a rule says otherwise.
   Why *(inferred)*: a hard stop feels frozen; resistance says "that's the end".
   <!-- 2026-12-02: "rubber banding" -->
 
+## The circuit (homepage hero)
+
+- **Real physics, not decoration.** 9 V battery, a red LED that drops 2 V, so
+  `I = (9 - 2) / R`. The resistor slider runs 100 to 2,200 ohms in steps of 10, starting at
+  470 ohms (14.9 mA). Brightness is `I / 20 mA`, capped at 100%.
+- **Status words:** "Dim" (under 40% brightness), "Happy", "Too hot" (over 20 mA), "Burnt out"
+  (over 40 mA: the LED goes dark and gets a cross), "Off" (switch open).
+- **It works without JavaScript as a picture:** the page ships the 470 ohm values, and the
+  slider and switch only appear when the script runs (`.js .circuit-controls`).
+- The drawing is one inline SVG in `index.astro`; `script.js` block 7 sets `--level` (0 to 1)
+  on the figure and CSS turns that into the LED's opacity. Only `opacity` animates (140ms).
+- Any copy about the circuit stays true to the numbers above.
+
 ## Process
 
 - **Never ship the first version.** Render the page and look at it before saying it is done.
@@ -148,7 +201,8 @@ movement goes) unless a rule says otherwise.
   emoji, four-digit prices, a count of one, and an empty list. `shop-demo/worst-case.html`
   is the harness (dev only, `noindex`).
 - **Cards are not the default.** Group with hairlines and space unless elevation carries
-  real hierarchy. No identical card grids.
+  real hierarchy. The portfolio's white cards are listed under Layout; the three price cards
+  on Hire me are the one identical row, kept because the prices must line up side by side.
 - **One section-number device per page at most**, and only when the order carries meaning.
 
 ## Demo sites

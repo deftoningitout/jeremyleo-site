@@ -1,6 +1,6 @@
 /* ==========================================================================
    Jeremy Leo — script.js
-   Six small pieces of JavaScript. Each one is independent, so you can
+   Seven small pieces of JavaScript. Each one is independent, so you can
    delete any block without breaking the others.
    ========================================================================== */
 
@@ -172,4 +172,58 @@
 (function initYear() {
   const slot = document.querySelector('#year');
   if (slot) slot.textContent = new Date().getFullYear();
+})();
+
+/* 7. The circuit in the hero ----------------------------------------------
+   Ohm's law, live: a 9 V battery, a switch, a resistor and a red LED that
+   drops about 2 V, so I = (9 - 2) / R. Drag the resistor or flip the switch
+   and the LED, the drawing and the readouts follow. Without this script the
+   page shows the 470 ohm values written in the HTML. */
+
+(function initCircuit() {
+  const figure = document.querySelector('.circuit');
+  if (!figure) return;
+
+  const slider = figure.querySelector('#ohms');
+  const toggle = figure.querySelector('.circuit-switch');
+  const blade = figure.querySelector('.c-switch');
+  const cross = figure.querySelector('.c-burnt');
+  const part = (name) => figure.querySelector('.c-' + name);
+  let on = true;
+
+  const ohms = (r) => (r >= 1000 ? (r / 1000).toFixed(2).replace(/0$/, '') + ' kΩ' : r + ' Ω');
+
+  function render() {
+    const r = Number(slider.value);
+    const mA = on ? ((9 - 2) / r) * 1000 : 0;
+    const burnt = mA > 40; // well past a red LED's ~20 mA limit
+    const level = burnt ? 0 : Math.min(mA / 20, 1);
+
+    let status = ['Off', 'is-off'];
+    if (burnt) status = ['Burnt out', 'is-burnt'];
+    else if (mA > 20) status = ['Too hot', 'is-hot'];
+    else if (on) status = [level > 0.4 ? 'Happy' : 'Dim', 'is-ok'];
+
+    figure.style.setProperty('--level', level.toFixed(2));
+    blade.setAttribute('x2', on ? '196' : '188');
+    blade.setAttribute('y2', on ? '30' : '4');
+    cross.toggleAttribute('hidden', !burnt);
+    part('r').textContent = ohms(r);
+    part('r-text').textContent = ohms(r);
+    part('sw').textContent = on ? 'closed' : 'open';
+    part('ma').textContent = on ? mA.toFixed(1) + ' mA' : '0 mA';
+    part('pct').textContent = Math.round(level * 100) + '%';
+    const label = part('status');
+    label.textContent = status[0];
+    label.className = 'c-status ' + status[1];
+    toggle.textContent = on ? 'Switch off' : 'Switch on';
+    toggle.setAttribute('aria-pressed', String(on));
+  }
+
+  slider.addEventListener('input', render);
+  toggle.addEventListener('click', () => {
+    on = !on;
+    render();
+  });
+  render();
 })();

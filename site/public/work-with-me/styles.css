@@ -13,55 +13,61 @@
 /* 1. Tokens -------------------------------------------------------------- */
 
 :root {
-  --paper: #f6f1e8;
-  --paper-2: #efe7d9;
-  --ink: #241d17;
-  --ink-soft: #5e4128;
-  --muted: #6b5f52;
-  --line: #ddd1bf;
-  --accent: #b8482b;
-  --accent-ink: #473530;
+  --paper: #f6f6f6;
+  --paper-2: #ffffff;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --muted: #6b6b6b;
+  --faint: #8a8a8a; /* large text only: 3.2:1 */
+  --line: #e2e2e2;
+  --accent: #b8400c;
+  --accent-ink: #8f320a;
+  --open: #2e9e5b; /* the "taking jobs" dot: green means open */
 
-  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Same fonts as the main site (Draft A, Dec 2026), loaded by Fonts.astro. */
+  --display: "Inter Tight", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   --measure: 34rem;
-  --page: 68rem;
+  --page: 70rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
-  --radius: 3px;
+  --radius: 8px;
+  --radius-lg: 20px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --dur: 200ms;
 }
 
-/* Dark: "Cocoa", picked 30 Nov 2026 over the old near-black (#12100e).
-   Contrast on --paper: ink 13.5, ink-soft 10.3, muted 6.4, accent-ink 9.2;
-   button text on --accent 4.8.
+/* Dark: the same palette as the main site (Draft A, 11 Dec 2026).
    Two blocks with the same values, keep them in sync:
    - the device is in dark mode and the visitor hasn't picked light, or
    - the visitor picked dark with the button (saved, shared with the main site). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #28221e;
-    --paper-2: #322b26;
-    --ink: #f5ede2;
-    --ink-soft: #dad0c2;
-    --muted: #b0a393;
-    --line: #463c35;
-    --accent: #e06d3a;
-    --accent-ink: #f6b89c;
+    --paper: #141416;
+    --paper-2: #1d1d20;
+    --ink: #ededed;
+    --ink-soft: #c4c4c9;
+    --muted: #9a9aa0;
+    --faint: #7c7c83;
+    --line: #2c2c31;
+    --accent: #ff8a4c;
+    --accent-ink: #ffb38a;
+    --open: #5fd08a;
   }
 }
 
 :root[data-theme="dark"] {
-  --paper: #28221e;
-  --paper-2: #322b26;
-  --ink: #f5ede2;
-  --ink-soft: #dad0c2;
-  --muted: #b0a393;
-  --line: #463c35;
-  --accent: #e06d3a;
-  --accent-ink: #f6b89c;
+  --paper: #141416;
+  --paper-2: #1d1d20;
+  --ink: #ededed;
+  --ink-soft: #c4c4c9;
+  --muted: #9a9aa0;
+  --faint: #7c7c83;
+  --line: #2c2c31;
+  --accent: #ff8a4c;
+  --accent-ink: #ffb38a;
+  --open: #5fd08a;
 }
 
 /* 2. Reset --------------------------------------------------------------- */
@@ -91,8 +97,8 @@ body {
 }
 
 h1, h2, h3 {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display);
+  font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.1;
   text-wrap: balance;
@@ -104,7 +110,7 @@ h1 {
   max-width: 24ch;
 }
 
-h1 em { font-style: italic; color: var(--accent); }
+h1 em { font-style: normal; color: var(--faint); }
 
 h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); }
 h3 { font-size: 1.2rem; }
@@ -175,7 +181,7 @@ a { color: inherit; }
   gap: 0.6rem;
   margin-right: auto;
   text-decoration: none;
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 1.02rem;
 }
 
@@ -269,13 +275,12 @@ a { color: inherit; }
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1.2rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--ink);
 }
 
-.dot { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+.dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--open); }
 
 .lede {
   margin-top: 1.2rem;
@@ -291,13 +296,16 @@ a { color: inherit; }
 }
 
 .button {
-  display: inline-block;
-  padding: 0.66rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0.7rem 1.4rem;
   background: var(--ink);
   color: var(--paper);
   border: 1px solid var(--ink);
-  border-radius: var(--radius);
-  font-size: 0.9rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
   font-weight: 500;
   text-decoration: none;
   touch-action: manipulation;
@@ -318,16 +326,16 @@ a { color: inherit; }
 .button:active { transform: scale(0.97); }
 
 .button-ghost {
-  background: transparent;
+  background: var(--paper-2);
   color: var(--ink);
   border-color: var(--line);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .button-ghost:hover {
-    background: transparent;
-    color: var(--accent-ink);
-    border-color: var(--accent);
+    background: var(--paper-2);
+    color: var(--ink);
+    border-color: var(--ink);
   }
 }
 
@@ -403,8 +411,7 @@ a { color: inherit; }
 .price-cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  gap: 1rem;
 }
 
 .price-col {
@@ -413,11 +420,9 @@ a { color: inherit; }
   gap: 0.6rem;
   max-width: none;
   padding: 1.6rem 1.75rem 1.75rem;
+  background: var(--paper-2);
+  border-radius: var(--radius-lg);
 }
-
-.price-col:first-child { padding-left: 0; }
-.price-col:last-child { padding-right: 0; }
-.price-col + .price-col { border-left: 1px solid var(--line); }
 
 /* Two lines tall, so the prices line up when a title wraps. */
 .price-title { min-height: 2.2em; }
@@ -429,7 +434,7 @@ a { color: inherit; }
 .price-figure { white-space: nowrap; }
 
 .price-amount {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: 2rem;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -450,6 +455,7 @@ a { color: inherit; }
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: 84%;
+    gap: 0.75rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
@@ -460,7 +466,6 @@ a { color: inherit; }
   .price-col,
   .price-col:first-child,
   .price-col:last-child { padding: 1.35rem 1.25rem 1.5rem; scroll-snap-align: start; }
-  .price-col:first-child { padding-left: 0; }
 
   .price-title { min-height: 0; }
 
@@ -495,10 +500,9 @@ a { color: inherit; }
   content: counter(step);
   flex: none;
   width: 1.4rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  color: var(--accent);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
 }
 
 .step-text { flex: 1 1 auto; min-width: 0; }
@@ -533,10 +537,7 @@ a { color: inherit; }
 .contact-label {
   flex: none;
   width: 6rem;
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 

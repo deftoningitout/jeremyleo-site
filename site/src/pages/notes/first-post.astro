@@ -1,4 +1,5 @@
 ---
+import Fonts from '../../components/Fonts.astro';
 import ThemeScript from '../../components/ThemeScript.astro';
 import Header from '../../components/Header.astro';
 ---
@@ -18,9 +19,10 @@ import Header from '../../components/Header.astro';
   <meta property="og:image:alt" content="Jeremy Leo: I study electrical engineering and build websites for fun.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f1e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#28221e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8482b'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23f6f1e8' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+  <Fonts />
   <link rel="stylesheet" href="../styles.css">
 
   <ThemeScript />

@@ -1,4 +1,5 @@
 ---
+import Fonts from '../components/Fonts.astro';
 import ThemeScript from '../components/ThemeScript.astro';
 import Header from '../components/Header.astro';
 ---
@@ -11,8 +12,8 @@ import Header from '../components/Header.astro';
   <meta name="description" content="Jeremy Leo is a student learning electrical engineering and building websites for fun.">
   <meta name="author" content="Jeremy Leo">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f6f1e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#28221e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f6f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jeremy Leo: electrical engineering student">
@@ -27,6 +28,7 @@ import Header from '../components/Header.astro';
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b8482b'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23f6f1e8' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+  <Fonts />
   <link rel="stylesheet" href="styles.css">
 
   <!-- Runs before the page paints so the correct theme is applied with no flash. -->
@@ -48,26 +50,64 @@ import Header from '../components/Header.astro';
 
   <main id="main">
     <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <p class="eyebrow">
-        <span class="status-dot" aria-hidden="true"></span>
-        Student, learning electrical engineering
-      </p>
-
-      <h1>
-        Hi, I’m Jeremy. I study <em>electrical engineering</em> and build websites for fun.
-      </h1>
-
-      <p class="lede">
-        Student first, web tinkerer second. This site is one of those experiments:
-        it started as plain HTML, one stylesheet and one small script, and now Astro
-        builds it. Still nothing I can’t read in an afternoon.
-      </p>
-
-      <div class="hero-actions">
-        <a class="button" href="#work">See the work</a>
-        <a class="button button-ghost" href="#contact">Say hello</a>
+    <section class="hero hero-split" id="top">
+      <div class="hero-intro">
+        <p class="eyebrow">Hi, I’m Jeremy Leo.</p>
+        <h1>I study electrical engineering <span class="soft">and build websites for fun.</span></h1>
+        <p class="lede">
+          Student first, web tinkerer second. Circuits and signals at ITE during the week,
+          and the rest of the time teaching myself to build for the web, one page at a time.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#work">See the work</a>
+          <a class="button button-ghost" href="#contact">Say hello</a>
+        </div>
       </div>
+
+      <!-- A circuit you can play with: Ohm's law, live (script.js block 7). -->
+      <figure class="circuit" aria-labelledby="circuit-title">
+        <div class="circuit-head">
+          <p class="circuit-title" id="circuit-title">A circuit you can play with</p>
+          <p class="circuit-meta">9 V battery, resistor, red LED</p>
+        </div>
+        <svg class="circuit-svg" viewBox="0 0 420 220" role="img" aria-label="A circuit: a 9 volt battery, a switch, a resistor and a red LED in one loop">
+          <g class="wire">
+            <path d="M60 70 V30 H150"></path>
+            <line class="c-switch" x1="150" y1="30" x2="196" y2="30"></line>
+            <path d="M196 30 H230"></path>
+            <path d="M230 30 l8 -12 l12 24 l12 -24 l12 24 l12 -24 l12 24 l6 -12"></path>
+            <path d="M304 30 H360 V82"></path>
+            <path d="M360 150 V190 H60 V130"></path>
+            <path d="M44 70 H76 M50 82 H70 M44 94 H76 M50 106 H70 M44 118 H76 M50 130 H70"></path>
+            <path d="M342 82 H378 L360 118 Z"></path>
+            <path d="M342 118 H378"></path>
+            <path d="M360 118 V150"></path>
+          </g>
+          <circle class="node" cx="150" cy="30" r="4"></circle>
+          <circle class="node" cx="196" cy="30" r="4"></circle>
+          <circle class="c-glow" cx="360" cy="100" r="34"></circle>
+          <path class="c-led" d="M342 82 H378 L360 118 Z"></path>
+          <path class="c-burnt" d="M346 86 L374 114 M374 86 L346 114" hidden></path>
+          <text x="22" y="104" text-anchor="end">9 V</text>
+          <text class="c-r" x="267" y="62" text-anchor="middle">470 Ω</text>
+          <text class="c-sw" x="173" y="62" text-anchor="middle">closed</text>
+          <text x="384" y="150">LED</text>
+        </svg>
+        <div class="circuit-controls">
+          <label for="ohms">Resistor: <strong class="c-r-text">470 Ω</strong></label>
+          <button class="button button-ghost button-small circuit-switch" type="button" aria-pressed="true">Switch off</button>
+          <input id="ohms" type="range" min="100" max="2200" step="10" value="470">
+        </div>
+        <dl class="circuit-readout">
+          <div><dt>Current</dt><dd class="c-ma">14.9 mA</dd></div>
+          <div><dt>Brightness</dt><dd class="c-pct">74%</dd></div>
+          <div><dt>LED</dt><dd class="c-status is-ok" aria-live="polite">Happy</dd></div>
+        </dl>
+        <figcaption>
+          Ohm’s law, live: I = (9 V − 2 V) ÷ R. A red LED is happy up to about 20&nbsp;mA.
+          Go lower than 350&nbsp;Ω and it starts to cook.
+        </figcaption>
+      </figure>
     </section>
 
     <!-- ============ WORK ============ -->
@@ -76,6 +116,31 @@ import Header from '../components/Header.astro';
         <h2 id="work-title">Selected work</h2>
         <p class="section-note">A short list, kept honest. Small things, built while learning.</p>
       </div>
+
+      <!-- Screenshots of the published demos, above the list. -->
+      <ul class="shots" data-reveal>
+        <li class="shot">
+          <a class="shot-link" href="/demos/cedarline/">
+            <img src="/assets/work/cedarline.jpg" width="800" height="506" loading="lazy"
+                 alt="Cedarline Tuition homepage: math tuition in Bishan, with a marked worksheet beside the heading" />
+            <span class="shot-caption">Cedarline Tuition <span class="shot-meta">Concept site</span></span>
+          </a>
+        </li>
+        <li class="shot">
+          <a class="shot-link" href="/demos/northbreeze/">
+            <img src="/assets/work/northbreeze.jpg" width="800" height="506" loading="lazy"
+                 alt="Northbreeze Aircon homepage: pick what your aircon is doing and get a fixed price" />
+            <span class="shot-caption">Northbreeze Aircon <span class="shot-meta">Concept site</span></span>
+          </a>
+        </li>
+        <li class="shot">
+          <a class="shot-link" href="#top">
+            <img src="/assets/work/this-site.jpg" width="800" height="506" loading="lazy"
+                 alt="This website's homepage in the dark theme, with the circuit beside the heading" />
+            <span class="shot-caption">This website <span class="shot-meta">Back to the top</span></span>
+          </a>
+        </li>
+      </ul>
 
       <ol class="work-list">
         <li class="work-row" data-reveal>
@@ -102,7 +167,7 @@ import Header from '../components/Header.astro';
             <h3 class="work-title">This website</h3>
             <p class="work-desc">
               The page you’re reading. Hand-written HTML, one stylesheet, and a small
-              script for the theme toggle and the reading bar, now built with Astro. It exists mostly so I
+              script for the theme toggle, the reading bar and the circuit at the top, now built with Astro. It exists mostly so I
               can learn how the pieces fit together.
             </p>
           </div>
@@ -243,8 +308,9 @@ import Header from '../components/Header.astro';
       </p>
 
       <div class="contact-actions">
-        <a class="contact-link" href="https://www.linkedin.com/in/jeremy-leo-a4b276376/" rel="noopener noreferrer" target="_blank">
-          Jeremy Leo on LinkedIn <span aria-hidden="true">↗</span>
+        <a class="button" href="mailto:jeremyworkwithme@gmail.com">Email me</a>
+        <a class="button button-ghost" href="https://www.linkedin.com/in/jeremy-leo-a4b276376/" rel="noopener noreferrer" target="_blank">
+          LinkedIn <span aria-hidden="true">↗</span>
         </a>
       </div>
 
