@@ -29,6 +29,10 @@ serif and terracotta look.
   circuit and the About picture.
 - **The hero object is a working circuit** (9 V battery, switch, resistor, red LED). See
   "The circuit" below. It is the one playful thing on the page; nothing else competes with it.
+- **Tab icon and link preview match the look.** The favicon is the LED from the circuit: a
+  red diode pointing down, with its bar and wires, on a black rounded square (pointing down so
+  it never reads as a play button). `assets/social-card.png` (1200 x 630) is the hero: the
+  two-tone headline beside the circuit card. Redo both if the hero changes.
 
 Rules marked *(skill)* come from the installed design skills at the owner's request. Rules
 marked *(inferred)* are my explanation of a correction the owner made without giving a
